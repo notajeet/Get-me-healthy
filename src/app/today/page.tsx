@@ -10,6 +10,7 @@ import MealCard from "@/components/MealCard";
 import SwapModal from "@/components/SwapModal";
 import SuppsCard from "@/components/SuppsCard";
 import Toast, { showToast } from "@/components/Toast";
+import ThemeToggle from "@/components/ThemeToggle";
 import { itemMacros } from "@/lib/food-db";
 import { PLAN, SUPPS, TARGETS } from "@/lib/seed-amandeep";
 import type { DayState, MacroTotals, MealItem } from "@/lib/types";
@@ -128,15 +129,18 @@ export default function TodayPage() {
             Amandeep 👋
           </div>
         </div>
-        <div
-          className="px-3 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1"
-          style={{
-            background: "linear-gradient(135deg, #ff9966, #ff5e62)",
-            boxShadow: "0 4px 20px rgba(255,94,98,0.25)"
-          }}
-        >
-          <span className="text-[15px]">🔥</span>
-          {Math.max(doneCount, 0)}-day streak
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <div
+            className="px-3 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1 text-white"
+            style={{
+              background: "linear-gradient(135deg, #ff9966, #ff5e62)",
+              boxShadow: "0 4px 20px rgba(255,94,98,0.25)"
+            }}
+          >
+            <span className="text-[15px]">🔥</span>
+            {Math.max(doneCount, 0)}-day streak
+          </div>
         </div>
       </div>
 
@@ -213,7 +217,7 @@ function SectionTitle({ title, chip }: { title: string; chip?: string }) {
     <div className="font-display text-lg font-bold mt-6 mb-3 mx-1 flex items-center gap-2">
       {title}
       {chip && (
-        <span className="text-[10px] font-sans font-semibold text-textDim bg-white/[0.06] px-2 py-[3px] rounded-full tracking-[0.3px]">
+        <span className="text-[10px] font-sans font-semibold text-textDim bg-surface2 px-2 py-[3px] rounded-full tracking-[0.3px]">
           {chip}
         </span>
       )}

@@ -28,7 +28,7 @@ export default function Toast() {
         bottom: 24,
         transform: msg ? "translateX(-50%) translateY(0)" : "translateX(-50%) translateY(80px)",
         background: "#22d3a5",
-        color: "#0a0a0f",
+        color: "#0a0a0f", // brand-locked: green pill always reads on dark text
         boxShadow: "0 10px 30px rgba(34,211,165,0.3)"
       }}
     >

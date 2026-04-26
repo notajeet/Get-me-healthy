@@ -16,12 +16,12 @@ export default function SuppsCard({ supps, state, onToggle }: Props) {
         return (
           <div
             key={s.id}
-            className="flex items-center gap-3 py-2.5 border-b border-white/[0.04] last:border-b-0"
+            className="flex items-center gap-3 py-2.5 border-b border-line1 last:border-b-0"
           >
             <button
               onClick={() => onToggle(s.id)}
               className={`w-[22px] h-[22px] rounded-lg border-[1.5px] flex items-center justify-center flex-shrink-0 transition-all ${
-                checked ? "bg-protein border-protein" : "border-white/15"
+                checked ? "bg-protein border-protein" : "border-line3"
               }`}
               aria-label={`${checked ? "Uncheck" : "Check"} ${s.name}`}
             >

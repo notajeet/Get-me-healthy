@@ -26,7 +26,7 @@ export default function QuickStrip({ water, steps, onWater, onSteps }: Props) {
               className={`flex-1 h-5 rounded-md border transition-all ${
                 i < water
                   ? "border-blue-500"
-                  : "bg-white/[0.06] border-white/[0.08]"
+                  : "bg-surface2 border-line2"
               }`}
               style={
                 i < water
@@ -47,7 +47,7 @@ export default function QuickStrip({ water, steps, onWater, onSteps }: Props) {
           {steps.toLocaleString()}
           <small className="text-[13px] text-textDim font-medium ml-0.5">/ 8000</small>
         </div>
-        <div className="h-1.5 bg-white/[0.06] rounded-full mt-3.5 overflow-hidden">
+        <div className="h-1.5 bg-surface2 rounded-full mt-3.5 overflow-hidden">
           <div
             className="h-full transition-[width] duration-[400ms] ease-[ease]"
             style={{

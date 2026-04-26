@@ -83,7 +83,7 @@ export default function MacroRings({ totals, targets }: Props) {
             </small>
           </div>
         </div>
-        <div className="h-2.5 bg-white/[0.06] rounded-full overflow-hidden">
+        <div className="h-2.5 bg-surface2 rounded-full overflow-hidden">
           <div
             className="h-full rounded-full transition-[width] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{

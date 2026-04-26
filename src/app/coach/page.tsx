@@ -6,6 +6,7 @@
 import { useState } from "react";
 import ClientRow from "@/components/ClientRow";
 import ClientDrilldown from "@/components/ClientDrilldown";
+import ThemeToggle from "@/components/ThemeToggle";
 import { MOCK_CLIENTS, MOCK_DETAIL } from "@/lib/mock-clients";
 
 export default function CoachDashboard() {
@@ -26,9 +27,12 @@ export default function CoachDashboard() {
           </div>
           <h1 className="font-display text-3xl font-bold mt-1 leading-tight">My clients</h1>
         </div>
-        <button className="px-4 py-2.5 rounded-xl bg-protein text-bg font-semibold text-sm active:scale-[0.97]">
-          + Add client
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button className="px-4 py-2.5 rounded-xl bg-protein text-bg font-semibold text-sm active:scale-[0.97]">
+            + Add client
+          </button>
+        </div>
       </div>
 
       {/* KPI row */}

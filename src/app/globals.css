@@ -2,25 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- THEME VARIABLES ---------- */
+
+/* Default = dark (no class needed). Light is opt-in via `.light` on <html>. */
 :root {
+  --c-bg: #0a0a0f;
+  --c-bg2: #12121a;
+  --c-text: #f5f5f7;
+  --c-text-dim: #8a8a95;
+  --c-text-faint: #555560;
+  --c-card: rgba(255, 255, 255, 0.04);
+  --c-card-border: rgba(255, 255, 255, 0.08);
+  --c-surface-1: rgba(255, 255, 255, 0.04);
+  --c-surface-2: rgba(255, 255, 255, 0.06);
+  --c-surface-3: rgba(255, 255, 255, 0.10);
+  --c-line-1: rgba(255, 255, 255, 0.05);
+  --c-line-2: rgba(255, 255, 255, 0.08);
+  --c-line-3: rgba(255, 255, 255, 0.15);
+  --c-bg-glow-1: rgba(34, 211, 165, 0.12);
+  --c-bg-glow-2: rgba(167, 139, 250, 0.10);
   color-scheme: dark;
 }
+
+html.light {
+  --c-bg: #fafafa;
+  --c-bg2: #f1f1f5;
+  --c-text: #0a0a0f;
+  --c-text-dim: #5b5b66;
+  --c-text-faint: #9e9eaa;
+  --c-card: rgba(255, 255, 255, 0.85);
+  --c-card-border: rgba(0, 0, 0, 0.07);
+  --c-surface-1: rgba(0, 0, 0, 0.04);
+  --c-surface-2: rgba(0, 0, 0, 0.06);
+  --c-surface-3: rgba(0, 0, 0, 0.10);
+  --c-line-1: rgba(0, 0, 0, 0.05);
+  --c-line-2: rgba(0, 0, 0, 0.08);
+  --c-line-3: rgba(0, 0, 0, 0.15);
+  --c-bg-glow-1: rgba(34, 211, 165, 0.18);
+  --c-bg-glow-2: rgba(167, 139, 250, 0.16);
+  color-scheme: light;
+}
+
+/* ---------- BASE ---------- */
 
 html, body {
   margin: 0;
   padding: 0;
-  background: #0a0a0f;
-  color: #f5f5f7;
+  background: var(--c-bg);
+  color: var(--c-text);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 body {
   background:
-    radial-gradient(ellipse 600px 400px at 10% -10%, rgba(34,211,165,0.12), transparent 60%),
-    radial-gradient(ellipse 500px 400px at 100% 20%, rgba(167,139,250,0.10), transparent 60%),
-    #0a0a0f;
+    radial-gradient(ellipse 600px 400px at 10% -10%, var(--c-bg-glow-1), transparent 60%),
+    radial-gradient(ellipse 500px 400px at 100% 20%, var(--c-bg-glow-2), transparent 60%),
+    var(--c-bg);
   min-height: 100vh;
 }
 
@@ -28,8 +68,8 @@ body {
 
 /* Reusable card */
 .card {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: var(--c-card);
+  border: 1px solid var(--c-card-border);
   backdrop-filter: blur(20px);
 }
 
@@ -55,6 +95,6 @@ body {
 }
 .ring-bg {
   fill: none;
-  stroke: rgba(255,255,255,0.06);
+  stroke: var(--c-line-2);
   stroke-width: 7;
 }

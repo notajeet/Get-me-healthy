@@ -2,16 +2,25 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        bg: "#0a0a0f",
-        bg2: "#12121a",
-        card: "rgba(255,255,255,0.04)",
-        cardBorder: "rgba(255,255,255,0.08)",
-        text: "#f5f5f7",
-        textDim: "#8a8a95",
-        textFaint: "#555560",
+        // Theme-aware (driven by CSS variables in globals.css)
+        bg: "var(--c-bg)",
+        bg2: "var(--c-bg2)",
+        card: "var(--c-card)",
+        cardBorder: "var(--c-card-border)",
+        text: "var(--c-text)",
+        textDim: "var(--c-text-dim)",
+        textFaint: "var(--c-text-faint)",
+        surface1: "var(--c-surface-1)",
+        surface2: "var(--c-surface-2)",
+        surface3: "var(--c-surface-3)",
+        line1: "var(--c-line-1)",
+        line2: "var(--c-line-2)",
+        line3: "var(--c-line-3)",
+        // Brand colors (same in both themes)
         protein: "#22d3a5",
         carbs: "#f59e0b",
         fat: "#ef4444",

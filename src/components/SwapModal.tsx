@@ -46,12 +46,12 @@ export default function SwapModal({ open, origItem, onClose, onPick }: Props) {
       <div
         className="w-full max-w-md rounded-t-[24px] p-[18px] pb-7 max-h-[80vh] overflow-y-auto"
         style={{
-          background: "#14141c",
-          borderTop: "1px solid rgba(255,255,255,0.08)",
+          background: "var(--c-bg2)",
+          borderTop: "1px solid var(--c-line-2)",
           animation: "slideUp 350ms cubic-bezier(0.22,1,0.36,1)"
         }}
       >
-        <div className="w-10 h-1 rounded-full bg-white/20 mx-auto mb-3.5" />
+        <div className="w-10 h-1 rounded-full bg-line3 mx-auto mb-3.5" />
         <div className="font-display font-bold text-lg">Swap food</div>
         <div className="text-[13px] text-textDim mb-3.5 mt-1">
           {origFood && origItem ? (
@@ -68,7 +68,7 @@ export default function SwapModal({ open, origItem, onClose, onPick }: Props) {
           value={q}
           onChange={e => setQ(e.target.value)}
           placeholder="Search food..."
-          className="w-full px-3.5 py-3 bg-white/[0.05] border border-white/[0.08] rounded-xl text-sm font-sans outline-none focus:border-protein"
+          className="w-full px-3.5 py-3 bg-surface1 border border-line2 rounded-xl text-sm font-sans outline-none focus:border-protein"
         />
         <div className="mt-3">
           {matches.map(f => {
@@ -78,7 +78,7 @@ export default function SwapModal({ open, origItem, onClose, onPick }: Props) {
               <div
                 key={f.id}
                 onClick={() => onPick({ foodId: f.id, qty: suggestedQty })}
-                className="p-3 rounded-xl mb-1.5 bg-white/[0.03] flex justify-between items-center cursor-pointer active:bg-white/[0.08]"
+                className="p-3 rounded-xl mb-1.5 bg-surface1 flex justify-between items-center cursor-pointer active:bg-surface3"
               >
                 <div>
                   <div className="text-sm font-medium">{f.name}</div>

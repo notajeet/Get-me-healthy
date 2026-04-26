@@ -139,26 +139,40 @@ Right now anyone signing up becomes a `client` by default. To make yourself a co
 
 ## What's done, what's next
 
-### ✅ Phase 0 (this folder)
+### ✅ v0.1 — Phase 0
 - Project scaffolded
 - Today view (animated meal cards, swap, water/steps, supplements)
 - Coach dashboard (client list, progress bars, drill-down with charts)
 - Database schema with row-level security
 - Magic-link auth
 - PWA installable
-- Mock data so it feels alive immediately
 
-### 🔜 Phase 1 — wire the UI to live Supabase data
+### ✅ v0.2 — Sprint 1 (current)
+- **Light + Dark mode** with sun/moon toggle on every screen, no flash on load, system-preference aware
+- **Macro target editor** — coach picks a client → builds **phases** (Cut · Maintenance · Bulk) with date ranges; the active phase auto-applies based on today's date
+- **Plan builder** — coach edits meals, time slots, options, food items + qty, and supplements directly in the app; no more spreadsheets
+- Reusable food picker bottom-sheet
+- v0.2 changes save to localStorage in the coach's browser (Supabase wiring lands in v0.3)
+
+### 🔜 v0.3 — Sprint 2 (workouts)
+- Curated exercise library with 5–15 sec loop videos
+- Muscle-target overlay (anatomy view showing what's working)
+- Drag-drop weekly schedule
+- Client-side set/rep/weight logging with rest timer
+
+### 🔜 v0.4 — Sprint 3 (AI coach)
+- In-app chat that knows the client's plan + last 7 days of logs
+- Answers food swaps, hunger questions, technique cues
+- Flags suggestions for coach approval (never silently changes plans)
+
+### 🔜 v0.5 — Sprint 4 (Focus Shield)
+- Android: block Swiggy/Zomato during chosen windows
+- iOS: same, after Apple Family Controls letter approves
+
+### 🔜 Phase 1.5 — wire the UI to live Supabase data
 - Today view writes meal logs / swaps to DB
 - Coach dashboard reads real client adherence
-- Plan-builder UI (no more spreadsheets)
-
-### 🔜 Phase 2 — features
-- Workout pages with exercise videos
-- Progress photos + weight tracker
-- Apple Health / Google Fit sync
-- Push notifications
-- App-blocker / Focus Shield (Android first, iOS once Apple approves)
+- Plan-builder writes to `plans` + `plan_meals` etc. instead of localStorage
 
 ---
 
@@ -166,9 +180,10 @@ Right now anyone signing up becomes a `client` by default. To make yourself a co
 
 | File | When |
 |---|---|
-| `src/lib/seed-amandeep.ts` | Demo plan data — replaced by DB once Phase 1 lands |
+| `src/lib/seed-amandeep.ts` | Demo plan data — replaced by DB once Phase 1.5 lands |
 | `supabase/seed-foods.sql` | Add more foods to the master DB |
 | `tailwind.config.ts` | Tweak brand colors |
+| `src/app/globals.css` | Tweak the light/dark CSS variables |
 | `public/manifest.json` | App name + theme color shown on Add to Home Screen |
 | `public/icon.svg` | App icon |
 

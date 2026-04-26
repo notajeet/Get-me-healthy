@@ -1,10 +1,14 @@
 // Landing — picks who you are. Until auth is wired up this is a soft mode-switch.
 
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Landing() {
   return (
-    <main className="max-w-md mx-auto px-5 pt-20 pb-10">
+    <main className="max-w-md mx-auto px-5 pt-12 pb-10">
+      <div className="flex justify-end mb-4 anim-in">
+        <ThemeToggle />
+      </div>
       <div className="anim-in" style={{ animationDelay: "0ms" }}>
         <div className="text-xs tracking-[0.4px] uppercase font-semibold text-textDim">
           get.mehealthy
@@ -20,7 +24,7 @@ export default function Landing() {
       <div className="space-y-3 mt-10">
         <Link
           href="/today"
-          className="card rounded-2xl p-5 flex items-center justify-between anim-in hover:bg-white/5 transition-colors"
+          className="card rounded-2xl p-5 flex items-center justify-between anim-in hover:bg-surface2 transition-colors"
           style={{ animationDelay: "100ms" }}
         >
           <div>
@@ -35,7 +39,7 @@ export default function Landing() {
 
         <Link
           href="/coach"
-          className="card rounded-2xl p-5 flex items-center justify-between anim-in hover:bg-white/5 transition-colors"
+          className="card rounded-2xl p-5 flex items-center justify-between anim-in hover:bg-surface2 transition-colors"
           style={{ animationDelay: "180ms" }}
         >
           <div>
@@ -50,7 +54,7 @@ export default function Landing() {
       </div>
 
       <div className="text-center mt-16 text-textFaint text-[11px] tracking-[1px] uppercase font-semibold">
-        <span className="text-textDim">get.mehealthy</span> · v0.1
+        <span className="text-textDim">get.mehealthy</span> · v0.2
       </div>
     </main>
   );

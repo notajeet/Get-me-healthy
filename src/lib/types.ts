@@ -73,6 +73,27 @@ export interface ClientSummary {
   lastActive: string;
 }
 
+// A coach-defined cutting/bulking/maintenance window with its own macro targets.
+// `endDate === null` means "open-ended" (current/future). Phases must be sorted by startDate.
+export interface MacroPhase {
+  id: string;
+  name: string;
+  startDate: string; // ISO yyyy-mm-dd
+  endDate: string | null;
+  targets: Targets;
+  note?: string;
+}
+
+// Coach's authored content for a single client. In Phase 1.5 this becomes a Supabase
+// row in `plans` + child tables; for now it lives in localStorage on the coach's browser.
+export interface ClientPlanData {
+  clientId: string;
+  updatedAt: string;
+  phases: MacroPhase[];
+  meals: Meal[];
+  supps: Supplement[];
+}
+
 export interface ClientDetail extends ClientSummary {
   weightSeries: { date: string; kg: number }[];
   proteinAvg: number;

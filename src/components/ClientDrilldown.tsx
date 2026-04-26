@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { LineChart, Line, ResponsiveContainer, YAxis, Tooltip, XAxis } from "recharts";
 import type { ClientDetail } from "@/lib/types";
 
@@ -24,17 +25,23 @@ export default function ClientDrilldown({ detail }: Props) {
           <div className="text-xs text-textDim">{detail.lastActive}</div>
         </div>
         <div className="flex gap-2">
-          <button className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/[0.08]">
-            Message
-          </button>
-          <button className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-protein text-bg">
-            Edit plan
-          </button>
+          <Link
+            href={`/coach/clients/${detail.id}/targets`}
+            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-surface2 border border-line2"
+          >
+            Targets
+          </Link>
+          <Link
+            href={`/coach/clients/${detail.id}/plan`}
+            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-protein text-bg"
+          >
+            Edit plan →
+          </Link>
         </div>
       </div>
 
       {/* Weight chart */}
-      <div className="bg-white/[0.03] rounded-xl p-3 mb-3">
+      <div className="bg-surface1 rounded-xl p-3 mb-3">
         <div className="flex justify-between items-baseline mb-2">
           <div className="text-[11px] uppercase tracking-[0.4px] font-semibold text-textDim">Weight (7d)</div>
           <div className="font-display font-bold">
@@ -56,12 +63,13 @@ export default function ClientDrilldown({ detail }: Props) {
               <YAxis hide domain={["dataMin - 0.3", "dataMax + 0.3"]} />
               <Tooltip
                 contentStyle={{
-                  background: "#14141c",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "var(--c-bg2)",
+                  border: "1px solid var(--c-line-2)",
                   borderRadius: 8,
-                  fontSize: 12
+                  fontSize: 12,
+                  color: "var(--c-text)"
                 }}
-                labelStyle={{ color: "#8a8a95" }}
+                labelStyle={{ color: "var(--c-text-dim)" }}
               />
               <Line
                 type="monotone"
@@ -121,14 +129,14 @@ export default function ClientDrilldown({ detail }: Props) {
           </div>
         </div>
         {detail.newPhotos > 0 && (
-          <button className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/[0.06]">
+          <button className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-surface2">
             View
           </button>
         )}
       </div>
 
       {detail.lastNote.text !== "—" && (
-        <div className="mt-3 p-3 rounded-xl bg-white/[0.03]">
+        <div className="mt-3 p-3 rounded-xl bg-surface1">
           <div className="text-[11px] uppercase tracking-[0.4px] font-semibold text-textDim">
             Last note · {detail.lastNote.at}
           </div>
@@ -152,7 +160,7 @@ function Stat({
 }) {
   const color = accent === "good" ? "#22d3a5" : accent === "warn" ? "#f59e0b" : "#ef4444";
   return (
-    <div className="bg-white/[0.03] rounded-xl p-3 border-l-2" style={{ borderLeftColor: color }}>
+    <div className="bg-surface1 rounded-xl p-3 border-l-2" style={{ borderLeftColor: color }}>
       <div className="text-[11px] uppercase tracking-[0.4px] font-semibold text-textDim">{label}</div>
       <div className="font-display font-bold text-base mt-0.5">{value}</div>
       <div className="text-[11px] text-textDim mt-0.5">{sub}</div>

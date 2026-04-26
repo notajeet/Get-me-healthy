@@ -19,7 +19,7 @@ export default function ClientRow({ client, expanded, onToggle, index }: Props) 
   return (
     <button
       onClick={onToggle}
-      className="w-full text-left card rounded-2xl px-4 py-3 mb-2 anim-in flex items-center gap-3 hover:bg-white/[0.06] transition-colors"
+      className="w-full text-left card rounded-2xl px-4 py-3 mb-2 anim-in flex items-center gap-3 hover:bg-surface2 transition-colors"
       style={{ animationDelay: `${index * 60}ms` }}
     >
       <div
@@ -38,7 +38,7 @@ export default function ClientRow({ client, expanded, onToggle, index }: Props) 
           <div className="font-semibold text-[15px] truncate">{client.name}</div>
         </div>
         <div className="flex items-center gap-3 mt-1.5">
-          <div className="flex-1 h-2 bg-white/[0.06] rounded-full overflow-hidden">
+          <div className="flex-1 h-2 bg-surface2 rounded-full overflow-hidden">
             <div
               className="h-full rounded-full transition-[width] duration-700"
               style={{

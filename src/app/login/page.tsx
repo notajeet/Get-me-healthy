@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -40,7 +41,10 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="max-w-md mx-auto px-5 pt-20 pb-10">
+    <main className="max-w-md mx-auto px-5 pt-12 pb-10">
+      <div className="flex justify-end mb-4 anim-in">
+        <ThemeToggle />
+      </div>
       <div className="anim-in">
         <div className="text-xs uppercase tracking-[0.4px] font-semibold text-textDim">
           get.mehealthy
@@ -59,7 +63,7 @@ export default function LoginPage() {
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full px-4 py-3.5 bg-white/[0.05] border border-white/[0.08] rounded-xl text-base outline-none focus:border-protein"
+            className="w-full px-4 py-3.5 bg-surface1 border border-line2 rounded-xl text-base outline-none focus:border-protein"
           />
           <button
             type="submit"

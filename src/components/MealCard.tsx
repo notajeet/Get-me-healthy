@@ -61,7 +61,7 @@ export default function MealCard({
           className={`w-11 h-11 flex-shrink-0 rounded-2xl flex items-center justify-center text-[22px] border ${
             done
               ? "border-transparent text-bg"
-              : "bg-gradient-to-br from-white/[0.08] to-white/[0.02] border-white/[0.08]"
+              : "bg-gradient-to-br from-surface3 to-surface1 border-line2"
           }`}
           style={done ? { background: "linear-gradient(135deg, #22d3a5, #059669)" } : undefined}
         >
@@ -83,7 +83,7 @@ export default function MealCard({
             onToggleDone();
           }}
           className={`w-7 h-7 rounded-full border-[1.5px] flex items-center justify-center flex-shrink-0 transition-all ${
-            done ? "bg-protein border-protein" : "border-white/15"
+            done ? "bg-protein border-protein" : "border-line3"
           }`}
           aria-label={done ? "Mark not done" : "Mark done"}
         >
@@ -95,7 +95,7 @@ export default function MealCard({
         className="overflow-hidden transition-[max-height] duration-[400ms] ease-[ease]"
         style={{ maxHeight: expanded ? 1200 : 0 }}
       >
-        <div className="px-4 pb-4 border-t border-white/[0.05]">
+        <div className="px-4 pb-4 border-t border-line1">
           <div className="flex gap-1.5 my-3 overflow-x-auto no-scrollbar">
             {meal.options.map((o, i) => (
               <button
@@ -107,7 +107,7 @@ export default function MealCard({
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-all ${
                   i === chosenIdx
                     ? "bg-text text-bg border-text"
-                    : "bg-white/[0.04] text-textDim border-white/[0.08]"
+                    : "bg-surface1 text-textDim border-line2"
                 }`}
               >
                 {o.name.replace(/^Option \d+ · /, "")}
@@ -120,7 +120,7 @@ export default function MealCard({
             const f = foodById(finalItem.foodId);
             const m = itemMacros(finalItem);
             return (
-              <div key={itemIdx} className="flex items-center gap-2.5 py-2.5 border-b border-white/[0.04] last:border-b-0">
+              <div key={itemIdx} className="flex items-center gap-2.5 py-2.5 border-b border-line1 last:border-b-0">
                 <div className="flex-1 text-sm">
                   {f?.name}
                   <span className="text-textDim text-xs ml-1">
@@ -144,14 +144,14 @@ export default function MealCard({
             );
           })}
 
-          <div className="flex gap-2.5 mt-3 pt-3 border-t border-white/[0.05]">
+          <div className="flex gap-2.5 mt-3 pt-3 border-t border-line1">
             {[
               { label: "Protein", val: Math.round(totals.p) },
               { label: "Carbs", val: Math.round(totals.c) },
               { label: "Fat", val: Math.round(totals.f) },
               { label: "Kcal", val: Math.round(totals.kcal) }
             ].map(t => (
-              <div key={t.label} className="flex-1 text-center py-1.5 px-1 bg-white/[0.03] rounded-[10px] font-display font-bold text-[13px]">
+              <div key={t.label} className="flex-1 text-center py-1.5 px-1 bg-surface1 rounded-[10px] font-display font-bold text-[13px]">
                 {t.val}
                 <div className="text-[9px] text-textDim font-semibold uppercase tracking-[0.3px] mt-px font-sans">
                   {t.label}
