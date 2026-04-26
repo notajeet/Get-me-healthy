@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0f" />
+<title>Amandeep · Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-2: #12121a;
+    --card: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+    --text: #f5f5f7;
+    --text-dim: #8a8a95;
+    --text-faint: #555560;
+    --protein: #22d3a5;
+    --carbs: #f59e0b;
+    --fat: #ef4444;
+    --kcal: #a78bfa;
+    --accent: #22d3a5;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body {
+    background:
+      radial-gradient(ellipse 600px 400px at 10% -10%, rgba(34,211,165,0.12), transparent 60%),
+      radial-gradient(ellipse 500px 400px at 100% 20%, rgba(167,139,250,0.10), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 18px 0;
+  }
+  /* Header */
+  .header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px; }
+  .greeting .hi { font-size: 13px; color: var(--text-dim); letter-spacing: 0.4px; text-transform: uppercase; font-weight: 500; }
+  .greeting .name { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; margin-top: 2px; letter-spacing: -0.5px; }
+  .streak {
+    background: linear-gradient(135deg, #ff9966, #ff5e62);
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; align-items:center; gap:4px;
+    box-shadow: 0 4px 20px rgba(255,94,98,0.25);
+  }
+  .streak .flame { font-size: 15px; }
+
+  /* Rings */
+  .rings-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 22px 18px 18px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+  }
+  .rings-card::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(circle at 50% -20%, rgba(34,211,165,0.08), transparent 60%);
+    pointer-events:none;
+  }
+  .rings-card .label {
+    font-size: 12px; color: var(--text-dim); letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600; margin-bottom: 14px;
+  }
+  .rings-row { display:flex; justify-content: space-around; align-items:center; }
+  .ring-wrap { display:flex; flex-direction: column; align-items:center; gap:6px; }
+  .ring-svg { width: 72px; height: 72px; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 7; }
+  .ring-fg { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 900ms cubic-bezier(0.22,1,0.36,1); }
+  .ring-center { position:relative; }
+  .ring-value {
+    position: absolute; inset: 0; display:flex; flex-direction: column; align-items:center; justify-content: center;
+    font-weight: 700; font-size: 14px; font-family: 'Space Grotesk', sans-serif;
+  }
+  .ring-value small { font-size: 9px; color: var(--text-dim); font-weight: 500; margin-top:1px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .ring-name { font-size: 11px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .ring-target { font-size: 10px; color: var(--text-faint); }
+
+  .kcal-bar-wrap { margin-top: 18px; }
+  .kcal-bar-head { display:flex; justify-content: space-between; align-items: baseline; margin-bottom:8px; }
+  .kcal-bar-head .title { font-size: 14px; font-weight:600; }
+  .kcal-bar-head .val { font-family:'Space Grotesk'; font-weight:700; font-size:16px; }
+  .kcal-bar-head .val small { color: var(--text-dim); font-weight:500; font-size:12px; }
+  .kcal-bar {
+    height: 10px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow:hidden;
+    position: relative;
+  }
+  .kcal-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #a78bfa, #22d3a5);
+    border-radius: 999px;
+    width: 0%;
+    transition: width 900ms cubic-bezier(0.22,1,0.36,1);
+  }
+
+  /* Section titles */
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 24px 4px 12px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .section-title .chip {
+    font-size: 10px; font-family: 'Inter'; font-weight: 600; color: var(--text-dim);
+    background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 999px; letter-spacing: 0.3px;
+  }
+
+  /* Meal cards */
+  .meal {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: all 300ms ease;
+  }
+  .meal.done { border-color: rgba(34,211,165,0.4); background: rgba(34,211,165,0.06); }
+  .meal-head {
+    padding: 16px;
+    display:flex; align-items:center; gap:12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .meal-icon {
+    width: 44px; height: 44px; flex-shrink:0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 22px;
+  }
+  .meal.done .meal-icon {
+    background: linear-gradient(135deg, #22d3a5, #059669);
+    border-color: transparent;
+  }
+  .meal-info { flex: 1; min-width:0; }
+  .meal-name { font-weight: 600; font-size: 15px; display:flex; align-items:center; gap:6px; }
+  .meal-name .time { color: var(--text-dim); font-weight: 500; font-size: 12px; }
+  .meal-summary { font-size: 12px; color: var(--text-dim); margin-top: 3px; white-space:nowrap; overflow:hidden; text-overflow: ellipsis; }
+  .meal-summary .dot { margin: 0 6px; color: var(--text-faint); }
+  .meal-toggle {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink: 0;
+    transition: all 200ms;
+  }
+  .meal.done .meal-toggle {
+    background: #22d3a5; border-color: #22d3a5;
+  }
+  .meal.done .meal-toggle::after {
+    content: '✓'; color: #0a0a0f; font-size: 15px; font-weight: 700;
+  }
+
+  .meal-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 400ms ease;
+  }
+  .meal.expanded .meal-body { max-height: 1200px; }
+  .meal-body-inner { padding: 0 16px 16px; border-top: 1px solid rgba(255,255,255,0.05); }
+
+  .option-tabs {
+    display:flex; gap: 6px; margin: 12px 0;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .option-tabs::-webkit-scrollbar { display: none; }
+  .option-tab {
+    padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-dim); white-space: nowrap; cursor:pointer;
+    transition: all 150ms;
+  }
+  .option-tab.active {
+    background: var(--text); color: var(--bg); border-color: var(--text);
+  }
+
+  .food-item {
+    display:flex; align-items:center; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .food-item:last-child { border-bottom: none; }
+  .food-name { flex: 1; font-size: 14px; }
+  .food-name .qty { color: var(--text-dim); font-size: 12px; margin-left: 4px; }
+  .food-macros { font-size: 11px; color: var(--text-dim); margin-right: 8px; font-family: 'Space Grotesk'; font-weight: 500; }
+  .swap-btn {
+    background: rgba(34,211,165,0.1);
+    border: 1px solid rgba(34,211,165,0.2);
+    color: var(--accent);
+    font-size: 11px; font-weight: 600;
+    padding: 5px 10px; border-radius: 8px;
+    cursor: pointer;
+  }
+  .swap-btn:active { transform: scale(0.96); }
+
+  .meal-totals {
+    display:flex; gap: 10px; margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .meal-total-pill {
+    flex: 1;
+    text-align:center;
+    padding: 6px 4px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    font-family: 'Space Grotesk'; font-size: 13px; font-weight: 700;
+  }
+  .meal-total-pill small { display:block; font-size: 9px; color: var(--text-dim); font-weight:600; text-transform:uppercase; letter-spacing:0.3px; margin-top:1px; font-family: 'Inter'; }
+
+  /* Water/steps strip */
+  .quick-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+  .quick-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 14px;
+  }
+  .quick-card .qc-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; }
+  .quick-card .qc-val { font-family: 'Space Grotesk'; font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .quick-card .qc-val small { font-size: 13px; color: var(--text-dim); font-weight: 500; margin-left: 2px; }
+  .water-bubbles { display: flex; gap: 4px; margin-top: 10px; }
+  .bubble {
+    flex:1; height: 20px; border-radius: 6px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+    transition: all 200ms;
+  }
+  .bubble.full { background: linear-gradient(180deg, #60a5fa, #3b82f6); border-color: #3b82f6; }
+  .steps-progress { height: 6px; background: rgba(255,255,255,0.06); border-radius: 999px; margin-top: 14px; overflow: hidden; }
+  .steps-progress-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); transition: width 400ms ease; }
+
+  /* Supplements */
+  .supps-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .supp-item {
+    display:flex; align-items:center; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .supp-item:last-child { border-bottom:none; }
+  .supp-check {
+    width: 22px; height: 22px; border-radius: 8px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; cursor:pointer;
+    transition: all 200ms;
+  }
+  .supp-check.checked { background: var(--accent); border-color: var(--accent); }
+  .supp-check.checked::after { content:'✓'; color:#0a0a0f; font-size: 13px; font-weight: 700; }
+  .supp-name { font-size: 14px; flex:1; }
+  .supp-name.checked { color: var(--text-dim); text-decoration: line-through; }
+  .supp-emoji { font-size: 18px; }
+
+  /* Insight card */
+  .insight {
+    background: linear-gradient(135deg, rgba(167,139,250,0.15), rgba(34,211,165,0.10));
+    border: 1px solid rgba(167,139,250,0.2);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .insight::before {
+    content:'✨'; position: absolute; right: -8px; top: -8px; font-size: 80px; opacity: 0.08;
+  }
+  .insight .i-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+  .insight .i-body { font-size: 14px; margin-top: 6px; line-height: 1.45; font-weight: 500; }
+  .insight .i-body b { color: var(--accent); font-weight: 700; }
+
+  /* Swap modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+    display: none; align-items: flex-end; justify-content: center;
+    z-index: 100;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal {
+    background: #14141c;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    width: 100%; max-width: 480px;
+    border-radius: 24px 24px 0 0;
+    padding: 18px 18px 30px;
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 350ms cubic-bezier(0.22,1,0.36,1);
+  }
+  .modal-backdrop.show .modal { transform: translateY(0); }
+  .modal-handle { width: 40px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 999px; margin: 0 auto 14px; }
+  .modal-title { font-family: 'Space Grotesk'; font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+  .modal-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 14px; }
+  .search-box {
+    width: 100%; padding: 12px 14px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; color: var(--text); font-size: 14px; font-family: inherit;
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--accent); }
+  .food-list { margin-top: 12px; }
+  .food-opt {
+    padding: 12px; border-radius: 12px; margin-bottom: 6px;
+    background: rgba(255,255,255,0.03); cursor: pointer;
+    display:flex; justify-content: space-between; align-items:center;
+    transition: background 150ms;
+  }
+  .food-opt:active { background: rgba(255,255,255,0.08); }
+  .food-opt .fo-name { font-size: 14px; font-weight: 500; }
+  .food-opt .fo-macros { font-size: 11px; color: var(--text-dim); font-family: 'Space Grotesk'; }
+
+  /* Anim */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .anim-in { animation: slideUp 500ms cubic-bezier(0.22,1,0.36,1) backwards; }
+
+  /* Footer brand */
+  .brand-footer {
+    text-align:center; margin-top: 30px; color: var(--text-faint); font-size: 11px;
+    letter-spacing: 1px; text-transform: uppercase; font-weight: 600;
+  }
+  .brand-footer span { color: var(--text-dim); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #22d3a5; color: #0a0a0f;
+    padding: 12px 18px; border-radius: 999px;
+    font-weight: 600; font-size: 13px;
+    box-shadow: 0 10px 30px rgba(34,211,165,0.3);
+    z-index: 200;
+    transition: transform 350ms cubic-bezier(0.22,1,0.36,1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- HEADER -->
+  <div class="header anim-in" style="animation-delay:0ms">
+    <div class="greeting">
+      <div class="hi" id="greet">Good morning</div>
+      <div class="name">Amandeep 👋</div>
+    </div>
+    <div class="streak"><span class="flame">🔥</span><span id="streakCount">4</span>-day streak</div>
+  </div>
+
+  <!-- INSIGHT -->
+  <div class="insight anim-in" style="animation-delay:80ms">
+    <div class="i-label">This week</div>
+    <div class="i-body">You hit protein on <b>5 of 6 days</b>. One more and it's your best week yet. Let's go. 💪</div>
+  </div>
+
+  <!-- RINGS -->
+  <div class="rings-card anim-in" style="animation-delay:160ms">
+    <div class="label">Today's macros</div>
+    <div class="rings-row" id="ringsRow"></div>
+    <div class="kcal-bar-wrap">
+      <div class="kcal-bar-head">
+        <div class="title">Calories</div>
+        <div class="val"><span id="kcalVal">0</span> <small>/ <span id="kcalTarget">1600</span> kcal</small></div>
+      </div>
+      <div class="kcal-bar"><div class="kcal-bar-fill" id="kcalBar"></div></div>
+    </div>
+  </div>
+
+  <!-- QUICK STRIP -->
+  <div class="section-title">Quick log <span class="chip">tap to update</span></div>
+  <div class="quick-strip anim-in" style="animation-delay:220ms">
+    <div class="quick-card">
+      <div class="qc-label">💧 Water</div>
+      <div class="qc-val"><span id="waterVal">0</span><small>/ 4 L</small></div>
+      <div class="water-bubbles" id="waterBubbles"></div>
+    </div>
+    <div class="quick-card">
+      <div class="qc-label">👟 Steps</div>
+      <div class="qc-val" id="stepsVal">0<small>/ 8000</small></div>
+      <div class="steps-progress"><div class="steps-progress-fill" id="stepsBar"></div></div>
+      <div style="margin-top:8px;">
+        <button class="swap-btn" style="width:100%; padding:6px 10px;" onclick="logSteps()">+ Log steps</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEALS -->
+  <div class="section-title">Today's meals <span class="chip" id="mealsProgressChip">0/4 done</span></div>
+  <div id="mealsContainer"></div>
+
+  <!-- SUPPS -->
+  <div class="section-title">Supplements</div>
+  <div class="supps-card anim-in" style="animation-delay:0ms" id="suppsCard"></div>
+
+  <div class="brand-footer"><span>get.mehealthy</span> · your plan, every day</div>
+</div>
+
+<!-- SWAP MODAL -->
+<div class="modal-backdrop" id="swapModal" onclick="if(event.target===this) closeSwap()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Swap food</div>
+    <div class="modal-sub" id="swapSub">Pick an alternative with similar macros.</div>
+    <input class="search-box" id="searchBox" placeholder="Search food..." oninput="renderSwapList()" />
+    <div class="food-list" id="foodList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+// ========== FOOD DATABASE (subset from coach's 127-item DB) ==========
+// Macros are per `per` units of `unit`
+const FOOD_DB = [
+  {id:'chicken_breast', name:'Chicken Breast', per:100, unit:'g', p:27, c:0, f:4, kcal:144, cat:'protein'},
+  {id:'chicken_thigh', name:'Chicken Thighs', per:100, unit:'g', p:24, c:0, f:8, kcal:168, cat:'protein'},
+  {id:'paneer_lf', name:'Low-fat Paneer', per:100, unit:'g', p:18, c:10, f:1, kcal:121, cat:'protein'},
+  {id:'paneer', name:'Paneer', per:100, unit:'g', p:18, c:1, f:25, kcal:301, cat:'protein'},
+  {id:'egg_whole', name:'Whole Egg', per:1, unit:'pc', p:6, c:1, f:5, kcal:73, cat:'protein'},
+  {id:'egg_white', name:'Egg White', per:1, unit:'pc', p:3, c:0, f:0, kcal:12, cat:'protein'},
+  {id:'basa', name:'Basa Fish', per:100, unit:'g', p:23, c:0, f:3, kcal:119, cat:'protein'},
+  {id:'salmon', name:'Salmon', per:100, unit:'g', p:20, c:0, f:13, kcal:197, cat:'protein'},
+  {id:'tuna', name:'Tuna', per:100, unit:'g', p:23, c:0, f:5, kcal:137, cat:'protein'},
+  {id:'prawns', name:'Prawns', per:100, unit:'g', p:21, c:0, f:1, kcal:93, cat:'protein'},
+  {id:'tofu', name:'Tofu', per:100, unit:'g', p:8, c:2, f:4, kcal:76, cat:'protein'},
+  {id:'soy_chunks', name:'Soy Chunks', per:100, unit:'g', p:52, c:33, f:1, kcal:349, cat:'protein'},
+  {id:'whey', name:'Whey Protein', per:30, unit:'g', p:24, c:4, f:2, kcal:130, cat:'protein'},
+  {id:'curd', name:'Curd (Dahi)', per:100, unit:'g', p:3, c:4, f:3, kcal:55, cat:'protein'},
+  {id:'cow_milk', name:'Cow Milk', per:100, unit:'ml', p:3, c:5, f:3, kcal:59, cat:'protein'},
+  {id:'white_rice', name:'White Rice', per:100, unit:'g', p:7, c:80, f:1, kcal:357, cat:'carb'},
+  {id:'brown_rice', name:'Brown Rice', per:100, unit:'g', p:8, c:77, f:3, kcal:367, cat:'carb'},
+  {id:'oats', name:'Oats', per:100, unit:'g', p:12, c:66, f:9, kcal:393, cat:'carb'},
+  {id:'poha', name:'Poha', per:100, unit:'g', p:8, c:76, f:2, kcal:354, cat:'carb'},
+  {id:'chapati', name:'Chapati (medium)', per:1, unit:'pc', p:2, c:13, f:1, kcal:69, cat:'carb'},
+  {id:'potato', name:'White Potato', per:100, unit:'g', p:2, c:17, f:0, kcal:76, cat:'carb'},
+  {id:'sweet_potato', name:'Sweet Potato', per:100, unit:'g', p:2, c:20, f:0, kcal:88, cat:'carb'},
+  {id:'pasta', name:'Pasta', per:100, unit:'g', p:13, c:75, f:2, kcal:370, cat:'carb'},
+  {id:'white_bread', name:'White Bread', per:1, unit:'slice', p:2, c:12, f:1, kcal:65, cat:'carb'},
+  {id:'brown_bread', name:'Brown Bread', per:1, unit:'slice', p:2, c:12, f:1, kcal:65, cat:'carb'},
+  {id:'besan', name:'Besan (Chickpea flour)', per:100, unit:'g', p:22, c:58, f:6, kcal:380, cat:'carb'},
+  {id:'dal', name:'Dal', per:100, unit:'g', p:25, c:59, f:2, kcal:354, cat:'carb'},
+  {id:'rajma', name:'Rajma (Kidney Beans)', per:100, unit:'g', p:24, c:60, f:1, kcal:345, cat:'carb'},
+  {id:'chickpeas', name:'Chickpeas (Chole)', per:100, unit:'g', p:19, c:61, f:6, kcal:374, cat:'carb'},
+  {id:'mixed_veggies', name:'Mixed Veggies', per:100, unit:'g', p:1, c:10, f:0, kcal:44, cat:'veg'},
+  {id:'broccoli', name:'Broccoli', per:100, unit:'g', p:3, c:7, f:0, kcal:40, cat:'veg'},
+  {id:'bell_pepper', name:'Bell Pepper', per:100, unit:'g', p:1, c:6, f:0, kcal:31, cat:'veg'},
+  {id:'carrot', name:'Carrot', per:100, unit:'g', p:1, c:10, f:0, kcal:44, cat:'veg'},
+  {id:'green_beans', name:'Green Beans', per:100, unit:'g', p:2, c:7, f:0, kcal:35, cat:'veg'},
+  {id:'cucumber', name:'Cucumber', per:100, unit:'g', p:1, c:4, f:0, kcal:20, cat:'veg'},
+  {id:'mushroom', name:'Mushroom', per:100, unit:'g', p:3, c:3, f:0, kcal:24, cat:'veg'},
+  {id:'mixed_fruits', name:'Mixed Fruits', per:100, unit:'g', p:1, c:17, f:0, kcal:72, cat:'fruit'},
+  {id:'papaya', name:'Papaya', per:100, unit:'g', p:1, c:11, f:0, kcal:48, cat:'fruit'},
+  {id:'banana', name:'Banana', per:100, unit:'g', p:1, c:23, f:0, kcal:96, cat:'fruit'},
+  {id:'apple', name:'Apple', per:100, unit:'g', p:0, c:14, f:0, kcal:56, cat:'fruit'},
+  {id:'olive_oil', name:'Olive Oil', per:100, unit:'g', p:0, c:0, f:90, kcal:810, cat:'fat'},
+  {id:'ghee', name:'Ghee / Butter', per:100, unit:'g', p:0, c:0, f:80, kcal:720, cat:'fat'},
+  {id:'cheese_slice', name:'Cheese Slice', per:1, unit:'pc', p:2, c:1, f:5, kcal:57, cat:'fat'},
+  {id:'almonds', name:'Almonds', per:100, unit:'g', p:21, c:10, f:49, kcal:565, cat:'fat'},
+  {id:'peanut_butter', name:'Peanut Butter', per:100, unit:'g', p:25, c:20, f:50, kcal:630, cat:'fat'},
+];
+const foodById = id => FOOD_DB.find(f => f.id === id);
+
+// Compute macros of an item = {foodId, qty}
+function itemMacros(item) {
+  const f = foodById(item.foodId);
+  if (!f) return {p:0,c:0,f:0,kcal:0};
+  const m = item.qty / f.per;
+  return {
+    p: +(f.p * m).toFixed(1),
+    c: +(f.c * m).toFixed(1),
+    f: +(f.f * m).toFixed(1),
+    kcal: Math.round(f.kcal * m)
+  };
+}
+function itemLabel(item) {
+  const f = foodById(item.foodId);
+  return `${f.name} <span class="qty">· ${item.qty}${f.unit}</span>`;
+}
+
+// ========== AMANDEEP'S PLAN ==========
+const TARGETS = { p: 70, c: 160, f: 55, kcal: 1600 };
+
+const PLAN = {
+  meals: [
+    {
+      id: 'breakfast',
+      name: 'Breakfast',
+      time: '8–9 AM',
+      icon: '🌅',
+      options: [
+        { name: 'Option 1 · Poha Bowl', items: [
+          {foodId:'poha', qty:40}, {foodId:'mixed_veggies', qty:150},
+          {foodId:'olive_oil', qty:6}, {foodId:'whey', qty:25}
+        ]},
+        { name: 'Option 2 · Oats + Whey', items: [
+          {foodId:'whey', qty:25}, {foodId:'cow_milk', qty:200},
+          {foodId:'papaya', qty:250}, {foodId:'oats', qty:40}
+        ]},
+        { name: 'Option 3 · Besan Chilla', items: [
+          {foodId:'besan', qty:50}, {foodId:'mixed_veggies', qty:150},
+          {foodId:'whey', qty:25}, {foodId:'olive_oil', qty:5}
+        ]},
+        { name: 'Option 4 · Egg Toast', items: [
+          {foodId:'egg_whole', qty:2}, {foodId:'egg_white', qty:3},
+          {foodId:'white_bread', qty:1}, {foodId:'mixed_veggies', qty:150}
+        ]},
+        { name: 'Option 5 · Chicken & Rice', items: [
+          {foodId:'chicken_breast', qty:100}, {foodId:'white_rice', qty:40},
+          {foodId:'mixed_veggies', qty:150}
+        ]},
+      ],
+      chosen: 0
+    },
+    {
+      id: 'lunch',
+      name: 'Lunch',
+      time: '1–2 PM',
+      icon: '🍛',
+      options: [
+        { name: 'Chicken + Rice', items: [
+          {foodId:'chicken_breast', qty:200}, {foodId:'white_rice', qty:50},
+          {foodId:'bell_pepper', qty:100}, {foodId:'carrot', qty:60}, {foodId:'green_beans', qty:80},
+          {foodId:'olive_oil', qty:5}
+        ]},
+        { name: 'Paneer + Chapati', items: [
+          {foodId:'paneer_lf', qty:200}, {foodId:'chapati', qty:2},
+          {foodId:'bell_pepper', qty:100}, {foodId:'carrot', qty:60}, {foodId:'green_beans', qty:80},
+          {foodId:'olive_oil', qty:5}
+        ]},
+        { name: 'Basa + Potato', items: [
+          {foodId:'basa', qty:200}, {foodId:'potato', qty:200},
+          {foodId:'bell_pepper', qty:100}, {foodId:'carrot', qty:60}, {foodId:'green_beans', qty:80},
+          {foodId:'olive_oil', qty:5}
+        ]},
+        { name: 'Eggs + Pasta', items: [
+          {foodId:'egg_whole', qty:2}, {foodId:'egg_white', qty:3}, {foodId:'pasta', qty:50},
+          {foodId:'bell_pepper', qty:100}, {foodId:'carrot', qty:60}, {foodId:'green_beans', qty:80},
+          {foodId:'olive_oil', qty:5}
+        ]},
+      ],
+      chosen: 0
+    },
+    {
+      id: 'snack',
+      name: 'Snack',
+      time: '5 PM',
+      icon: '🥤',
+      options: [
+        { name: '1 scoop Whey', items: [{foodId:'whey', qty:30}]},
+        { name: '200g Mixed Fruit', items: [{foodId:'mixed_fruits', qty:200}]},
+        { name: '300ml Low-fat Milk', items: [{foodId:'cow_milk', qty:300}]},
+        { name: '150g Dahi', items: [{foodId:'curd', qty:150}]},
+      ],
+      chosen: 0
+    },
+    {
+      id: 'dinner',
+      name: 'Dinner',
+      time: '8–9 PM',
+      icon: '🌙',
+      options: [
+        { name: 'Sourdough Sandwich', items: [
+          {foodId:'white_bread', qty:4}, {foodId:'mixed_veggies', qty:150},
+          {foodId:'cheese_slice', qty:1}, {foodId:'olive_oil', qty:5}
+        ]},
+        { name: 'Dal + Rice', items: [
+          {foodId:'dal', qty:40}, {foodId:'white_rice', qty:70}
+        ]},
+        { name: 'Eggs + Roti', items: [
+          {foodId:'egg_white', qty:3}, {foodId:'egg_whole', qty:2},
+          {foodId:'chapati', qty:2}, {foodId:'olive_oil', qty:6}
+        ]},
+      ],
+      chosen: 0
+    }
+  ]
+};
+
+const SUPPS = [
+  {id:'fish_oil', name:'Fish Oil', emoji:'🐟'},
+  {id:'zinc', name:'Zinc', emoji:'🧪'},
+  {id:'d3', name:'Vitamin D3 (60,000 IU weekly)', emoji:'☀️'},
+  {id:'mag', name:'Magnesium Glycinate', emoji:'💊'},
+];
+
+// ========== STATE (persisted to localStorage) ==========
+const KEY = 'amandeep_day_' + new Date().toISOString().slice(0,10);
+const state = loadState();
+
+function loadState() {
+  const saved = localStorage.getItem(KEY);
+  if (saved) return JSON.parse(saved);
+  return {
+    mealsDone: {},
+    chosenOption: {},
+    swaps: {}, // mealId_optionIdx_itemIdx -> {foodId, qty}
+    water: 0,
+    steps: 0,
+    supps: {}
+  };
+}
+function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+// ========== RENDER ==========
+const RINGS = [
+  {key:'p', name:'Protein', color:'var(--protein)', target: TARGETS.p, unit:'g'},
+  {key:'c', name:'Carbs',   color:'var(--carbs)',   target: TARGETS.c, unit:'g'},
+  {key:'f', name:'Fat',     color:'var(--fat)',     target: TARGETS.f, unit:'g'},
+];
+
+function renderRings() {
+  const row = document.getElementById('ringsRow');
+  const totals = currentTotals();
+  row.innerHTML = '';
+  RINGS.forEach(r => {
+    const val = totals[r.key];
+    const pct = Math.min(1, val / r.target);
+    const circ = 2 * Math.PI * 30;
+    const dash = circ;
+    const offset = circ * (1 - pct);
+    const wrap = document.createElement('div');
+    wrap.className = 'ring-wrap';
+    wrap.innerHTML = `
+      <div class="ring-center">
+        <svg class="ring-svg" viewBox="0 0 72 72">
+          <circle class="ring-bg" cx="36" cy="36" r="30"/>
+          <circle class="ring-fg" cx="36" cy="36" r="30"
+                  stroke="${r.color}" stroke-dasharray="${dash}" stroke-dashoffset="${dash}"/>
+        </svg>
+        <div class="ring-value">${Math.round(val)}<small>${r.unit}</small></div>
+      </div>
+      <div class="ring-name">${r.name}</div>
+      <div class="ring-target">of ${r.target}${r.unit}</div>
+    `;
+    row.appendChild(wrap);
+    // Animate the stroke-dashoffset after a short delay
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        wrap.querySelector('.ring-fg').style.strokeDashoffset = offset;
+      }, 100);
+    });
+  });
+  // Kcal bar
+  document.getElementById('kcalVal').textContent = Math.round(totals.kcal);
+  document.getElementById('kcalTarget').textContent = TARGETS.kcal;
+  const kcalPct = Math.min(100, (totals.kcal / TARGETS.kcal) * 100);
+  setTimeout(() => {
+    document.getElementById('kcalBar').style.width = kcalPct + '%';
+  }, 120);
+}
+
+function currentTotals() {
+  const t = {p:0, c:0, f:0, kcal:0};
+  PLAN.meals.forEach(meal => {
+    if (!state.mealsDone[meal.id]) return;
+    const optIdx = state.chosenOption[meal.id] ?? meal.chosen;
+    const opt = meal.options[optIdx];
+    opt.items.forEach((item, itemIdx) => {
+      const swapKey = `${meal.id}_${optIdx}_${itemIdx}`;
+      const finalItem = state.swaps[swapKey] || item;
+      const m = itemMacros(finalItem);
+      t.p += m.p; t.c += m.c; t.f += m.f; t.kcal += m.kcal;
+    });
+  });
+  return t;
+}
+
+function optionTotals(meal, optIdx) {
+  const opt = meal.options[optIdx];
+  const t = {p:0, c:0, f:0, kcal:0};
+  opt.items.forEach((item, itemIdx) => {
+    const swapKey = `${meal.id}_${optIdx}_${itemIdx}`;
+    const finalItem = state.swaps[swapKey] || item;
+    const m = itemMacros(finalItem);
+    t.p += m.p; t.c += m.c; t.f += m.f; t.kcal += m.kcal;
+  });
+  return t;
+}
+
+function renderMeals() {
+  const container = document.getElementById('mealsContainer');
+  container.innerHTML = '';
+  let doneCount = 0;
+  PLAN.meals.forEach((meal, mealIdx) => {
+    const done = !!state.mealsDone[meal.id];
+    if (done) doneCount++;
+    const optIdx = state.chosenOption[meal.id] ?? meal.chosen;
+    const opt = meal.options[optIdx];
+    const totals = optionTotals(meal, optIdx);
+
+    const card = document.createElement('div');
+    card.className = 'meal anim-in' + (done ? ' done' : '');
+    card.style.animationDelay = (280 + mealIdx * 60) + 'ms';
+
+    const summary = opt.items.slice(0,3).map(it => {
+      const f = foodById(it.foodId);
+      return f ? f.name.split(' ')[0] : '';
+    }).join(' · ');
+
+    card.innerHTML = `
+      <div class="meal-head">
+        <div class="meal-icon">${done ? '✓' : meal.icon}</div>
+        <div class="meal-info">
+          <div class="meal-name">${meal.name} <span class="time">· ${meal.time}</span></div>
+          <div class="meal-summary">${opt.name} <span class="dot">·</span> ${totals.kcal} kcal</div>
+        </div>
+        <div class="meal-toggle" data-action="toggle"></div>
+      </div>
+      <div class="meal-body">
+        <div class="meal-body-inner">
+          <div class="option-tabs">
+            ${meal.options.map((o, i) => `
+              <div class="option-tab${i===optIdx?' active':''}" data-action="choose" data-opt="${i}">${o.name.replace(/^Option \d+ · /,'')}</div>
+            `).join('')}
+          </div>
+          ${opt.items.map((item, itemIdx) => {
+            const swapKey = `${meal.id}_${optIdx}_${itemIdx}`;
+            const finalItem = state.swaps[swapKey] || item;
+            const m = itemMacros(finalItem);
+            return `
+              <div class="food-item">
+                <div class="food-name">${itemLabel(finalItem)}</div>
+                <div class="food-macros">${Math.round(m.kcal)} kcal</div>
+                <button class="swap-btn" data-action="swap" data-key="${swapKey}">Swap</button>
+              </div>
+            `;
+          }).join('')}
+          <div class="meal-totals">
+            <div class="meal-total-pill">${Math.round(totals.p)}<small>Protein</small></div>
+            <div class="meal-total-pill">${Math.round(totals.c)}<small>Carbs</small></div>
+            <div class="meal-total-pill">${Math.round(totals.f)}<small>Fat</small></div>
+            <div class="meal-total-pill">${Math.round(totals.kcal)}<small>Kcal</small></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Expand on head click (except on toggle)
+    const head = card.querySelector('.meal-head');
+    head.addEventListener('click', (e) => {
+      if (e.target.closest('[data-action="toggle"]')) return;
+      card.classList.toggle('expanded');
+    });
+    // Toggle done
+    card.querySelector('[data-action="toggle"]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.mealsDone[meal.id] = !state.mealsDone[meal.id];
+      saveState();
+      renderAll();
+      showToast(state.mealsDone[meal.id] ? `${meal.name} logged ✓` : `${meal.name} unlogged`);
+    });
+    // Choose option tab
+    card.querySelectorAll('[data-action="choose"]').forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.chosenOption[meal.id] = parseInt(tab.dataset.opt);
+        saveState();
+        renderAll();
+        // keep expanded
+        setTimeout(() => document.querySelector(`.meal:nth-of-type(${mealIdx+1})`)?.classList.add('expanded'), 10);
+      });
+    });
+    // Swap
+    card.querySelectorAll('[data-action="swap"]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openSwap(btn.dataset.key);
+      });
+    });
+
+    container.appendChild(card);
+  });
+
+  document.getElementById('mealsProgressChip').textContent = `${doneCount}/${PLAN.meals.length} done`;
+}
+
+function renderQuick() {
+  // Water
+  const bubbles = document.getElementById('waterBubbles');
+  bubbles.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble' + (i < state.water ? ' full' : '');
+    b.addEventListener('click', () => {
+      // Toggle: if already filled exactly, clear beyond; else fill up to here+1
+      state.water = (i+1 === state.water) ? i : i+1;
+      saveState(); renderQuick();
+    });
+    bubbles.appendChild(b);
+  }
+  document.getElementById('waterVal').textContent = (state.water * 0.5).toFixed(1);
+  // Steps
+  document.getElementById('stepsVal').innerHTML = `${state.steps.toLocaleString()}<small>/ 8000</small>`;
+  const pct = Math.min(100, (state.steps/8000)*100);
+  document.getElementById('stepsBar').style.width = pct + '%';
+}
+
+function logSteps() {
+  const n = prompt('Steps today?', state.steps || '');
+  if (n === null) return;
+  const val = parseInt(n.replace(/\D/g,'')) || 0;
+  state.steps = val;
+  saveState();
+  renderQuick();
+  showToast('Steps updated');
+}
+
+function renderSupps() {
+  const card = document.getElementById('suppsCard');
+  card.innerHTML = '';
+  SUPPS.forEach(s => {
+    const checked = !!state.supps[s.id];
+    const row = document.createElement('div');
+    row.className = 'supp-item';
+    row.innerHTML = `
+      <div class="supp-check${checked?' checked':''}"></div>
+      <span class="supp-emoji">${s.emoji}</span>
+      <div class="supp-name${checked?' checked':''}">${s.name}</div>
+    `;
+    row.querySelector('.supp-check').addEventListener('click', () => {
+      state.supps[s.id] = !state.supps[s.id];
+      saveState(); renderSupps();
+    });
+    card.appendChild(row);
+  });
+}
+
+// ========== SWAP MODAL ==========
+let currentSwapKey = null;
+function openSwap(key) {
+  currentSwapKey = key;
+  const [mealId, optIdx, itemIdx] = key.split('_');
+  const meal = PLAN.meals.find(m => m.id === mealId);
+  const item = state.swaps[key] || meal.options[parseInt(optIdx)].items[parseInt(itemIdx)];
+  const f = foodById(item.foodId);
+  document.getElementById('swapSub').innerHTML = `Swapping <b style="color:var(--text)">${f.name}</b> (${item.qty}${f.unit}) · ${f.cat}`;
+  document.getElementById('searchBox').value = '';
+  renderSwapList();
+  document.getElementById('swapModal').classList.add('show');
+}
+function closeSwap() {
+  document.getElementById('swapModal').classList.remove('show');
+  currentSwapKey = null;
+}
+function renderSwapList() {
+  const q = document.getElementById('searchBox').value.toLowerCase();
+  const [mealId, optIdx, itemIdx] = currentSwapKey.split('_');
+  const meal = PLAN.meals.find(m => m.id === mealId);
+  const origItem = state.swaps[currentSwapKey] || meal.options[parseInt(optIdx)].items[parseInt(itemIdx)];
+  const origFood = foodById(origItem.foodId);
+  const list = document.getElementById('foodList');
+  // Prioritize same category, then alphabetical
+  const matches = FOOD_DB
+    .filter(f => f.id !== origFood.id && f.name.toLowerCase().includes(q))
+    .sort((a,b) => {
+      const sameCatA = a.cat === origFood.cat ? 0 : 1;
+      const sameCatB = b.cat === origFood.cat ? 0 : 1;
+      if (sameCatA !== sameCatB) return sameCatA - sameCatB;
+      return a.name.localeCompare(b.name);
+    });
+  list.innerHTML = matches.map(f => {
+    // Preview macros at a reasonable quantity — scale to match orig kcal
+    const origKcal = origFood.kcal * (origItem.qty / origFood.per);
+    const suggestedQty = Math.round((origKcal / f.kcal) * f.per);
+    return `
+      <div class="food-opt" data-food="${f.id}" data-qty="${suggestedQty}">
+        <div>
+          <div class="fo-name">${f.name}</div>
+          <div class="fo-macros">${suggestedQty}${f.unit} · ${Math.round(origKcal)} kcal · ${Math.round(f.p*origKcal/f.kcal)}P ${Math.round(f.c*origKcal/f.kcal)}C ${Math.round(f.f*origKcal/f.kcal)}F</div>
+        </div>
+        <div style="color:var(--accent); font-size:18px;">→</div>
+      </div>
+    `;
+  }).join('');
+  list.querySelectorAll('.food-opt').forEach(el => {
+    el.addEventListener('click', () => {
+      state.swaps[currentSwapKey] = {
+        foodId: el.dataset.food,
+        qty: parseInt(el.dataset.qty)
+      };
+      saveState();
+      closeSwap();
+      renderAll();
+      showToast('Swapped ✓');
+    });
+  });
+}
+
+// ========== TOAST ==========
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// ========== GREETING ==========
+function setGreeting() {
+  const h = new Date().getHours();
+  const el = document.getElementById('greet');
+  if (h < 12) el.textContent = 'Good morning';
+  else if (h < 17) el.textContent = 'Good afternoon';
+  else el.textContent = 'Good evening';
+}
+
+// ========== RENDER ALL ==========
+function renderAll() {
+  renderRings();
+  renderMeals();
+  renderQuick();
+  renderSupps();
+}
+
+setGreeting();
+renderAll();
+
+</script>
+</body>
+</html>

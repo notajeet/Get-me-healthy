@@ -1,0 +1,13 @@
+{
+  "name": "Get Me Healthy",
+  "short_name": "GetMeHealthy",
+  "description": "Your personal coaching app — meals, workouts, progress.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
