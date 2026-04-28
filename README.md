@@ -106,6 +106,23 @@ Make the URL `getmehealthy.in` instead of the long Vercel one.
 3. **Redirect URLs:** add both `https://getmehealthy.in/auth/callback` and `https://get-me-healthy-xxxx.vercel.app/auth/callback` (the Vercel one too, for previews).
 4. Save.
 
+### Step 6 — Turn on the AI Coach (optional, 5 min) ✨
+
+The AI Coach (in-app chat at `/chat`) is powered by Claude. Until you add an API key, the chat shows "AI Coach is offline." Skip this step if you're not ready to spend money yet — everything else still works.
+
+1. Go to **console.anthropic.com** → sign up (with your normal email, NOT GitHub — Anthropic uses email-based accounts).
+2. Once in, top-right → **Settings** → **Billing** → load **$5 minimum** (covers ~10,000 client questions on Haiku, lasts months for a small client base).
+3. Left sidebar → **API Keys** → **Create Key** → name it `gmh-prod` → copy the long string starting with `sk-ant-...`. **Save it now** — Anthropic only shows it once.
+4. Go to **vercel.com** → your project → **Settings** → **Environment Variables**.
+5. Add a new variable:
+   - **Name:** `ANTHROPIC_API_KEY`
+   - **Value:** paste the `sk-ant-...` key
+   - **Environment:** check all three (Production, Preview, Development)
+6. **Save**, then go to **Deployments** → top row → ⋯ → **Redeploy** to pick up the new var.
+7. After ~2 min the AI Coach is live. Test by going to `/chat` and asking "What's a high-protein snack?"
+
+**Costs:** Claude Haiku 4.5 is ~$1/million input tokens and ~$5/million output. A typical client question + answer = ~3,000 tokens total = roughly ₹0.20 per question. 50 clients × 5 questions/day = ~₹1500/month worst case. Way cheaper than Healthify's AI add-on.
+
 ---
 
 ## You're live. What now?
@@ -147,25 +164,39 @@ Right now anyone signing up becomes a `client` by default. To make yourself a co
 - Magic-link auth
 - PWA installable
 
-### ✅ v0.2 — Sprint 1 (current)
+### ✅ v0.2 — Sprint 1
 - **Light + Dark mode** with sun/moon toggle on every screen, no flash on load, system-preference aware
 - **Macro target editor** — coach picks a client → builds **phases** (Cut · Maintenance · Bulk) with date ranges; the active phase auto-applies based on today's date
 - **Plan builder** — coach edits meals, time slots, options, food items + qty, and supplements directly in the app; no more spreadsheets
 - Reusable food picker bottom-sheet
 - v0.2 changes save to localStorage in the coach's browser (Supabase wiring lands in v0.3)
 
-### 🔜 v0.3 — Sprint 2 (workouts)
-- Curated exercise library with 5–15 sec loop videos
-- Muscle-target overlay (anatomy view showing what's working)
-- Drag-drop weekly schedule
-- Client-side set/rep/weight logging with rest timer
+### ✅ v0.3 — The food brain
+- **Curated 100+ Indian-first food DB** with full macros + key micros (fiber, iron, calcium, B12, etc.) — sourced from ICMR-NIN IFCT + USDA FoodData Central
+- **Barcode scanner** — phone camera scans packet barcodes, looks them up against Open Food Facts (3M+ products), auto-saves to library
+- **Recipe importer** — paste any recipe URL with JSON-LD nutrition data (NYT Cooking, AllRecipes, BBC Good Food, etc.) → preview → save as a custom food
+- **Micronutrients view** on Today: vitamins/minerals progress vs ICMR RDA, sodium tracked as a cap
+- **/foods library page** — browse, search, filter by category, see source badge per food (Indian DB / USDA / Custom / Scanned)
+- **Quick-add** — "↻ Repeat yesterday's day" one-tap on Today
 
-### 🔜 v0.4 — Sprint 3 (AI coach)
-- In-app chat that knows the client's plan + last 7 days of logs
-- Answers food swaps, hunger questions, technique cues
-- Flags suggestions for coach approval (never silently changes plans)
+### ✅ v0.4 — The workout brain
+- **Curated exercise library** — 50+ staples covering chest, back, shoulders, arms, legs, core; barbell + dumbbell + bodyweight + kettlebell + machine. Includes Surya Namaskar, Bulgarian split squat, hip thrust, and more.
+- **Muscle anatomy SVG** — every exercise opens with a stylised front+back body, with the target muscles glowing green and synergists in purple. Toggle front/back/both.
+- **Coaching cues** per exercise (3-bullet form), default sets/reps, video placeholder
+- **Coach assigns weekly workouts** at `/coach/clients/[id]/workouts` — tap a weekday tab, pick exercises from the library, set sets/reps/rest. Repeats every week.
+- **Client logs sets live** at `/workout` — sets/reps/weight, "last time you did this" hint pulled from prior sessions, **rest timer** with phone vibration when it hits zero.
+- **Today's workout card** on Today view — opens the live session in one tap
 
-### 🔜 v0.5 — Sprint 4 (Focus Shield)
+### ✅ v0.5 — The AI coach (current)
+- **In-app chat** at `/chat` — Claude Haiku streaming, knows the client's active phase + targets + today's macros + last 7 days + today's workout + the foods they've been eating
+- **Plan-change protocol** — AI never silently rewrites plans. When the client asks for something that affects future days ("drop carbs by 20g", "add a 5th meal", "swap chicken for tofu permanently"), the AI flags it via a `<<<SUGGESTION>>>` protocol and tells them: "I've flagged this for Ajeet."
+- **Coach review queue** at `/coach/suggestions` — pending suggestions appear as cards with the original question, AI rationale, kind badge (Macros / Meal / Workout / Schedule). Approve or reject with one tap.
+- **Coach dashboard badge** — sparkle icon ✨ next to the theme toggle shows the pending count.
+- **Suggested starter prompts** on first open
+- **Conversation persistence** — last 60 turns kept in localStorage; "Clear" button to reset.
+- Costs ~₹40-150/month for 50 active clients on Haiku 4.5.
+
+### 🔜 v0.6 — Sprint 4 (Focus Shield)
 - Android: block Swiggy/Zomato during chosen windows
 - iOS: same, after Apple Family Controls letter approves
 
@@ -180,8 +211,14 @@ Right now anyone signing up becomes a `client` by default. To make yourself a co
 
 | File | When |
 |---|---|
+| `src/data/foods-seed.ts` | Add foods to the curated Indian-first DB (~120 entries) |
+| `src/data/exercises-seed.ts` | Add exercises to the curated library (~50 entries with muscle metadata) |
+| `src/components/MuscleAnatomy.tsx` | Stylised body SVG — adjust paths if you want different anatomy art |
+| `src/app/api/ai-coach/chat/route.ts` | Tweak the AI Coach's system prompt + tone |
+| `src/lib/ai-context.ts` | Tweak what the AI sees about the client |
 | `src/lib/seed-amandeep.ts` | Demo plan data — replaced by DB once Phase 1.5 lands |
-| `supabase/seed-foods.sql` | Add more foods to the master DB |
+| `src/lib/nutrition.ts` | Tweak RDAs (default = ICMR-NIN 2020 adult) |
+| `supabase/seed-foods.sql` | Add more foods to the master Supabase DB (Phase 1.5 sync) |
 | `tailwind.config.ts` | Tweak brand colors |
 | `src/app/globals.css` | Tweak the light/dark CSS variables |
 | `public/manifest.json` | App name + theme color shown on Add to Home Screen |

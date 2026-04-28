@@ -3,14 +3,21 @@
 // Coach dashboard — list of clients with progress bars; click to expand drilldown.
 // Currently fed by mock data; in Phase 1 this reads from Supabase via server components.
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import ClientRow from "@/components/ClientRow";
 import ClientDrilldown from "@/components/ClientDrilldown";
 import ThemeToggle from "@/components/ThemeToggle";
+import { pendingSuggestions } from "@/lib/ai-store";
 import { MOCK_CLIENTS, MOCK_DETAIL } from "@/lib/mock-clients";
 
 export default function CoachDashboard() {
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [pendingCount, setPendingCount] = useState(0);
+
+  useEffect(() => {
+    setPendingCount(pendingSuggestions().length);
+  }, []);
 
   const total = MOCK_CLIENTS.length;
   const onTrack = MOCK_CLIENTS.filter(c => c.status === "green").length;
@@ -29,6 +36,20 @@ export default function CoachDashboard() {
         </div>
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          <Link
+            href="/coach/suggestions"
+            className="relative px-3 py-2.5 rounded-xl bg-surface1 border border-line2 text-sm font-semibold flex items-center gap-1"
+            title="AI Coach suggestions"
+          >
+            ✨
+            {pendingCount > 0 && (
+              <span
+                className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-fat text-white text-[10px] font-bold flex items-center justify-center"
+              >
+                {pendingCount}
+              </span>
+            )}
+          </Link>
           <button className="px-4 py-2.5 rounded-xl bg-protein text-bg font-semibold text-sm active:scale-[0.97]">
             + Add client
           </button>

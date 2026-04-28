@@ -1,0 +1,295 @@
+// Curated food seed — Indian-first, ~120 staples with macros + key micros.
+// Sourced from ICMR-NIN's IFCT (Indian Food Composition Tables) + USDA FoodData Central.
+// All values per the `per` units shown. Micros are conservative; coverage varies by item.
+//
+// Coach can extend this list at any time. Phase 1.5 mirrors this into Supabase `foods`.
+
+import type { Food } from "@/lib/types";
+
+export const SEED_FOODS: Food[] = [
+  // ============================================================
+  // PROTEINS — Animal
+  // ============================================================
+  { id: "chicken_breast", name: "Chicken Breast", per: 100, unit: "g", p: 27, c: 0, f: 4, kcal: 144, cat: "protein", source: "ifct",
+    micros: { iron: 0.7, zinc: 1.0, vitB12: 0.3, potassium: 256, sodium: 65, magnesium: 27, cholesterol: 73 } },
+  { id: "chicken_thigh", name: "Chicken Thighs", per: 100, unit: "g", p: 24, c: 0, f: 8, kcal: 168, cat: "protein", source: "ifct",
+    micros: { iron: 1.0, zinc: 1.5, vitB12: 0.3, potassium: 230, sodium: 84, cholesterol: 88 } },
+  { id: "chicken_curry", name: "Chicken Curry (home-style)", per: 100, unit: "g", p: 14, c: 5, f: 9, kcal: 153, cat: "protein", source: "ifct",
+    micros: { iron: 1.4, sodium: 320, vitB12: 0.4 } },
+  { id: "mutton", name: "Mutton (lean)", per: 100, unit: "g", p: 22, c: 0, f: 14, kcal: 222, cat: "protein", source: "ifct",
+    micros: { iron: 1.6, zinc: 3.9, vitB12: 2.6, potassium: 310 } },
+  { id: "egg_whole", name: "Whole Egg", per: 1, unit: "pc", p: 6, c: 1, f: 5, kcal: 73, cat: "protein", source: "ifct",
+    micros: { iron: 0.9, calcium: 28, vitB12: 0.5, vitD: 1.1, vitA: 80, cholesterol: 186 } },
+  { id: "egg_white", name: "Egg White", per: 1, unit: "pc", p: 3, c: 0, f: 0, kcal: 12, cat: "protein", source: "ifct",
+    micros: { sodium: 55, potassium: 54 } },
+  { id: "egg_boiled", name: "Boiled Egg", per: 1, unit: "pc", p: 6, c: 1, f: 5, kcal: 78, cat: "protein", source: "usda",
+    micros: { iron: 0.9, vitB12: 0.6, vitD: 1.1, calcium: 25 } },
+  { id: "basa", name: "Basa Fish", per: 100, unit: "g", p: 23, c: 0, f: 3, kcal: 119, cat: "protein", source: "ifct",
+    micros: { vitB12: 1.0, vitD: 1.5, omega3: 0.2, iron: 0.4 } },
+  { id: "salmon", name: "Salmon", per: 100, unit: "g", p: 20, c: 0, f: 13, kcal: 197, cat: "protein", source: "usda",
+    micros: { vitB12: 3.2, vitD: 11, omega3: 2.3, potassium: 363, magnesium: 27 } },
+  { id: "tuna", name: "Tuna", per: 100, unit: "g", p: 23, c: 0, f: 5, kcal: 137, cat: "protein", source: "usda",
+    micros: { vitB12: 9.4, vitD: 1.7, omega3: 0.8, iron: 1.0 } },
+  { id: "rohu", name: "Rohu Fish", per: 100, unit: "g", p: 20, c: 0, f: 5, kcal: 130, cat: "protein", source: "ifct",
+    micros: { vitB12: 1.2, omega3: 0.4, iron: 0.5 } },
+  { id: "pomfret", name: "Pomfret", per: 100, unit: "g", p: 20, c: 0, f: 5, kcal: 126, cat: "protein", source: "ifct",
+    micros: { vitB12: 1.8, omega3: 0.5 } },
+  { id: "prawns", name: "Prawns", per: 100, unit: "g", p: 21, c: 0, f: 1, kcal: 93, cat: "protein", source: "ifct",
+    micros: { iron: 1.6, zinc: 1.3, vitB12: 1.7, calcium: 70, cholesterol: 161 } },
+
+  // ============================================================
+  // PROTEINS — Plant + Dairy
+  // ============================================================
+  { id: "paneer", name: "Paneer", per: 100, unit: "g", p: 18, c: 1, f: 25, kcal: 301, cat: "protein", source: "ifct",
+    micros: { calcium: 480, vitA: 145, sodium: 30, vitB12: 0.7 } },
+  { id: "paneer_lf", name: "Low-fat Paneer", per: 100, unit: "g", p: 18, c: 10, f: 1, kcal: 121, cat: "protein", source: "ifct",
+    micros: { calcium: 480, sodium: 36, vitB12: 0.6 } },
+  { id: "tofu", name: "Tofu", per: 100, unit: "g", p: 8, c: 2, f: 4, kcal: 76, cat: "protein", source: "usda",
+    micros: { calcium: 350, iron: 5.4, magnesium: 30 } },
+  { id: "soy_chunks", name: "Soy Chunks (dry)", per: 100, unit: "g", p: 52, c: 33, f: 1, kcal: 349, cat: "protein", source: "ifct",
+    micros: { iron: 8.4, calcium: 350, fiber: 13, magnesium: 230 } },
+  { id: "whey", name: "Whey Protein (1 scoop)", per: 30, unit: "g", p: 24, c: 4, f: 2, kcal: 130, cat: "protein", source: "seed",
+    micros: { calcium: 120, sodium: 50 } },
+  { id: "curd", name: "Curd / Dahi", per: 100, unit: "g", p: 3, c: 4, f: 3, kcal: 55, cat: "protein", source: "ifct",
+    micros: { calcium: 149, vitB12: 0.4, potassium: 155 } },
+  { id: "hung_curd", name: "Hung Curd", per: 100, unit: "g", p: 10, c: 4, f: 1, kcal: 65, cat: "protein", source: "ifct",
+    micros: { calcium: 200, vitB12: 0.6 } },
+  { id: "greek_yogurt", name: "Greek Yogurt (plain)", per: 100, unit: "g", p: 10, c: 4, f: 0, kcal: 59, cat: "protein", source: "usda",
+    micros: { calcium: 110, vitB12: 0.8, potassium: 141 } },
+  { id: "lassi_sweet", name: "Sweet Lassi", per: 200, unit: "ml", p: 5, c: 28, f: 4, kcal: 175, cat: "protein", source: "ifct",
+    micros: { calcium: 220, vitB12: 0.6, sugar: 22 } },
+  { id: "buttermilk", name: "Buttermilk (Chaas)", per: 200, unit: "ml", p: 3, c: 6, f: 1, kcal: 50, cat: "protein", source: "ifct",
+    micros: { calcium: 200, sodium: 220 } },
+
+  // ============================================================
+  // MILK
+  // ============================================================
+  { id: "cow_milk", name: "Cow Milk (full-fat)", per: 100, unit: "ml", p: 3, c: 5, f: 3, kcal: 59, cat: "protein", source: "ifct",
+    micros: { calcium: 120, vitB12: 0.4, vitD: 0.1, vitA: 35, potassium: 152 } },
+  { id: "skim_milk", name: "Skim Milk", per: 100, unit: "ml", p: 3, c: 5, f: 0, kcal: 35, cat: "protein", source: "ifct",
+    micros: { calcium: 120, vitB12: 0.4, potassium: 156 } },
+  { id: "buffalo_milk", name: "Buffalo Milk", per: 100, unit: "ml", p: 4, c: 5, f: 7, kcal: 97, cat: "protein", source: "ifct",
+    micros: { calcium: 195, vitB12: 0.4 } },
+  { id: "soy_milk", name: "Soy Milk (unsweetened)", per: 100, unit: "ml", p: 3, c: 1, f: 2, kcal: 33, cat: "protein", source: "usda",
+    micros: { calcium: 25, iron: 0.6 } },
+
+  // ============================================================
+  // CARBS — Grains
+  // ============================================================
+  { id: "white_rice", name: "White Rice (raw)", per: 100, unit: "g", p: 7, c: 80, f: 1, kcal: 357, cat: "carb", source: "ifct",
+    micros: { iron: 0.6, magnesium: 25, potassium: 115, fiber: 1.3 } },
+  { id: "brown_rice", name: "Brown Rice (raw)", per: 100, unit: "g", p: 8, c: 77, f: 3, kcal: 367, cat: "carb", source: "ifct",
+    micros: { iron: 1.5, magnesium: 143, fiber: 3.4, potassium: 268 } },
+  { id: "basmati_cooked", name: "Basmati (cooked)", per: 100, unit: "g", p: 3, c: 25, f: 0, kcal: 121, cat: "carb", source: "ifct",
+    micros: { iron: 0.4, magnesium: 12, fiber: 0.4 } },
+  { id: "jeera_rice", name: "Jeera Rice (cooked)", per: 100, unit: "g", p: 3, c: 26, f: 2, kcal: 138, cat: "carb", source: "ifct",
+    micros: { iron: 0.5, sodium: 200 } },
+  { id: "oats", name: "Oats (rolled, dry)", per: 100, unit: "g", p: 12, c: 66, f: 9, kcal: 393, cat: "carb", source: "usda",
+    micros: { iron: 4.7, magnesium: 138, fiber: 11, zinc: 4.0, potassium: 362 } },
+  { id: "poha", name: "Poha (flattened rice)", per: 100, unit: "g", p: 8, c: 76, f: 2, kcal: 354, cat: "carb", source: "ifct",
+    micros: { iron: 20, fiber: 1.2 } },
+  { id: "upma", name: "Upma (1 plate)", per: 200, unit: "g", p: 6, c: 38, f: 7, kcal: 240, cat: "carb", source: "ifct",
+    micros: { iron: 1.5, sodium: 480 } },
+  { id: "idli", name: "Idli", per: 1, unit: "pc", p: 2, c: 8, f: 0, kcal: 39, cat: "carb", source: "ifct",
+    micros: { fiber: 0.5, sodium: 60 } },
+  { id: "dosa_plain", name: "Plain Dosa", per: 1, unit: "pc", p: 4, c: 17, f: 4, kcal: 124, cat: "carb", source: "ifct",
+    micros: { iron: 0.7, fiber: 1.0 } },
+  { id: "masala_dosa", name: "Masala Dosa", per: 1, unit: "pc", p: 6, c: 35, f: 8, kcal: 230, cat: "carb", source: "ifct",
+    micros: { iron: 1.2, fiber: 2.5, sodium: 320 } },
+
+  // ============================================================
+  // CARBS — Rotis + Breads
+  // ============================================================
+  { id: "chapati", name: "Chapati (whole wheat)", per: 1, unit: "pc", p: 2, c: 13, f: 1, kcal: 69, cat: "carb", source: "ifct",
+    micros: { iron: 1.0, fiber: 2.5, magnesium: 22 } },
+  { id: "phulka", name: "Phulka (no oil)", per: 1, unit: "pc", p: 2, c: 12, f: 0, kcal: 55, cat: "carb", source: "ifct",
+    micros: { iron: 1.0, fiber: 2.5 } },
+  { id: "jowar_roti", name: "Jowar Roti", per: 1, unit: "pc", p: 2, c: 14, f: 1, kcal: 75, cat: "carb", source: "ifct",
+    micros: { iron: 0.9, fiber: 2.0, magnesium: 31 } },
+  { id: "bajra_roti", name: "Bajra Roti", per: 1, unit: "pc", p: 2, c: 14, f: 1, kcal: 80, cat: "carb", source: "ifct",
+    micros: { iron: 1.5, fiber: 2.4, magnesium: 38 } },
+  { id: "ragi_roti", name: "Ragi Roti", per: 1, unit: "pc", p: 2, c: 14, f: 1, kcal: 78, cat: "carb", source: "ifct",
+    micros: { calcium: 90, iron: 1.2, fiber: 1.8 } },
+  { id: "missi_roti", name: "Missi Roti", per: 1, unit: "pc", p: 4, c: 18, f: 2, kcal: 110, cat: "carb", source: "ifct",
+    micros: { iron: 1.6, fiber: 3.2 } },
+  { id: "paratha_plain", name: "Plain Paratha", per: 1, unit: "pc", p: 4, c: 22, f: 8, kcal: 175, cat: "carb", source: "ifct",
+    micros: { iron: 1.4, fiber: 2.8 } },
+  { id: "aloo_paratha", name: "Aloo Paratha", per: 1, unit: "pc", p: 5, c: 32, f: 9, kcal: 220, cat: "carb", source: "ifct",
+    micros: { iron: 1.8, fiber: 3.5, sodium: 320 } },
+  { id: "naan", name: "Naan", per: 1, unit: "pc", p: 7, c: 41, f: 5, kcal: 240, cat: "carb", source: "ifct",
+    micros: { sodium: 410 } },
+  { id: "kulcha", name: "Kulcha", per: 1, unit: "pc", p: 6, c: 36, f: 4, kcal: 210, cat: "carb", source: "ifct",
+    micros: { sodium: 380 } },
+  { id: "white_bread", name: "White Bread", per: 1, unit: "slice", p: 2, c: 12, f: 1, kcal: 65, cat: "carb", source: "usda",
+    micros: { sodium: 145, iron: 0.9, fiber: 0.8 } },
+  { id: "brown_bread", name: "Brown Bread", per: 1, unit: "slice", p: 3, c: 12, f: 1, kcal: 65, cat: "carb", source: "usda",
+    micros: { sodium: 130, iron: 1.0, fiber: 1.9 } },
+  { id: "multigrain_bread", name: "Multigrain Bread", per: 1, unit: "slice", p: 4, c: 13, f: 1, kcal: 70, cat: "carb", source: "usda",
+    micros: { sodium: 140, fiber: 2.2 } },
+  { id: "sourdough", name: "Sourdough", per: 1, unit: "slice", p: 3, c: 18, f: 1, kcal: 100, cat: "carb", source: "usda",
+    micros: { sodium: 270 } },
+  { id: "pasta", name: "Pasta (dry)", per: 100, unit: "g", p: 13, c: 75, f: 2, kcal: 370, cat: "carb", source: "usda",
+    micros: { iron: 3.4, fiber: 3.2, magnesium: 53 } },
+
+  // ============================================================
+  // CARBS — Tubers + Starch
+  // ============================================================
+  { id: "potato", name: "White Potato", per: 100, unit: "g", p: 2, c: 17, f: 0, kcal: 76, cat: "carb", source: "ifct",
+    micros: { vitC: 19, potassium: 425, fiber: 2.2 } },
+  { id: "sweet_potato", name: "Sweet Potato", per: 100, unit: "g", p: 2, c: 20, f: 0, kcal: 88, cat: "carb", source: "ifct",
+    micros: { vitA: 709, vitC: 2.4, potassium: 337, fiber: 3.0 } },
+  { id: "yam", name: "Yam (Suran)", per: 100, unit: "g", p: 2, c: 28, f: 0, kcal: 118, cat: "carb", source: "ifct",
+    micros: { potassium: 816, fiber: 4.1 } },
+
+  // ============================================================
+  // CARBS — Pulses (Dals + Beans)
+  // ============================================================
+  { id: "moong_dal", name: "Moong Dal (dry)", per: 100, unit: "g", p: 24, c: 60, f: 1, kcal: 347, cat: "carb", source: "ifct",
+    micros: { iron: 6.7, fiber: 16, folate: 625, magnesium: 189 } },
+  { id: "masoor_dal", name: "Masoor Dal (dry)", per: 100, unit: "g", p: 25, c: 59, f: 1, kcal: 343, cat: "carb", source: "ifct",
+    micros: { iron: 7.5, fiber: 11, folate: 479, potassium: 677 } },
+  { id: "toor_dal", name: "Toor Dal / Arhar (dry)", per: 100, unit: "g", p: 22, c: 63, f: 2, kcal: 348, cat: "carb", source: "ifct",
+    micros: { iron: 5.2, fiber: 15, folate: 456 } },
+  { id: "chana_dal", name: "Chana Dal (dry)", per: 100, unit: "g", p: 21, c: 58, f: 5, kcal: 372, cat: "carb", source: "ifct",
+    micros: { iron: 6.3, fiber: 12, folate: 557, magnesium: 115 } },
+  { id: "urad_dal", name: "Urad Dal (dry)", per: 100, unit: "g", p: 25, c: 60, f: 1, kcal: 350, cat: "carb", source: "ifct",
+    micros: { iron: 7.6, fiber: 18, folate: 216, calcium: 138 } },
+  { id: "dal", name: "Dal (cooked, mixed)", per: 100, unit: "g", p: 9, c: 20, f: 1, kcal: 118, cat: "carb", source: "ifct",
+    micros: { iron: 3.3, fiber: 8, folate: 181 } },
+  { id: "rajma", name: "Rajma / Kidney Beans (dry)", per: 100, unit: "g", p: 24, c: 60, f: 1, kcal: 345, cat: "carb", source: "ifct",
+    micros: { iron: 8.2, fiber: 25, folate: 394, potassium: 1359, magnesium: 140 } },
+  { id: "chickpeas", name: "Chickpeas / Chole (dry)", per: 100, unit: "g", p: 19, c: 61, f: 6, kcal: 374, cat: "carb", source: "ifct",
+    micros: { iron: 6.2, fiber: 17, folate: 557, magnesium: 115 } },
+  { id: "kala_chana", name: "Kala Chana (dry)", per: 100, unit: "g", p: 20, c: 60, f: 5, kcal: 360, cat: "carb", source: "ifct",
+    micros: { iron: 7.2, fiber: 18, folate: 437 } },
+  { id: "besan", name: "Besan / Chickpea Flour", per: 100, unit: "g", p: 22, c: 58, f: 6, kcal: 380, cat: "carb", source: "ifct",
+    micros: { iron: 4.9, fiber: 11, folate: 437 } },
+  { id: "rajma_chawal", name: "Rajma Chawal (1 plate)", per: 300, unit: "g", p: 18, c: 75, f: 8, kcal: 480, cat: "carb", source: "ifct",
+    micros: { iron: 4.5, fiber: 12, sodium: 600 } },
+
+  // ============================================================
+  // VEGETABLES (Indian + global)
+  // ============================================================
+  { id: "mixed_veggies", name: "Mixed Veggies", per: 100, unit: "g", p: 1, c: 10, f: 0, kcal: 44, cat: "veg", source: "ifct",
+    micros: { fiber: 4, vitC: 25, vitA: 200, potassium: 250 } },
+  { id: "spinach", name: "Spinach (Palak)", per: 100, unit: "g", p: 3, c: 4, f: 0, kcal: 23, cat: "veg", source: "ifct",
+    micros: { iron: 2.7, calcium: 99, fiber: 2.2, vitA: 469, vitC: 28, folate: 194, magnesium: 79 } },
+  { id: "methi", name: "Methi / Fenugreek Leaves", per: 100, unit: "g", p: 4, c: 6, f: 1, kcal: 49, cat: "veg", source: "ifct",
+    micros: { iron: 16.5, calcium: 395, fiber: 4.8, vitC: 52 } },
+  { id: "broccoli", name: "Broccoli", per: 100, unit: "g", p: 3, c: 7, f: 0, kcal: 40, cat: "veg", source: "usda",
+    micros: { vitC: 89, vitK: 102, fiber: 2.6, potassium: 316, folate: 63 } },
+  { id: "cauliflower", name: "Cauliflower / Gobi", per: 100, unit: "g", p: 2, c: 5, f: 0, kcal: 25, cat: "veg", source: "ifct",
+    micros: { vitC: 48, fiber: 2.0, folate: 57 } },
+  { id: "cabbage", name: "Cabbage", per: 100, unit: "g", p: 1, c: 6, f: 0, kcal: 25, cat: "veg", source: "ifct",
+    micros: { vitC: 36, fiber: 2.5, vitK: 76 } },
+  { id: "bhindi", name: "Bhindi / Okra", per: 100, unit: "g", p: 2, c: 7, f: 0, kcal: 33, cat: "veg", source: "ifct",
+    micros: { vitC: 23, fiber: 3.2, calcium: 82, folate: 60 } },
+  { id: "baingan", name: "Baingan / Brinjal", per: 100, unit: "g", p: 1, c: 6, f: 0, kcal: 25, cat: "veg", source: "ifct",
+    micros: { fiber: 3.0, potassium: 229 } },
+  { id: "lauki", name: "Lauki / Bottle Gourd", per: 100, unit: "g", p: 1, c: 3, f: 0, kcal: 14, cat: "veg", source: "ifct",
+    micros: { vitC: 10, fiber: 1.0 } },
+  { id: "kaddu", name: "Pumpkin / Kaddu", per: 100, unit: "g", p: 1, c: 7, f: 0, kcal: 26, cat: "veg", source: "ifct",
+    micros: { vitA: 426, vitC: 9, potassium: 340 } },
+  { id: "tomato", name: "Tomato", per: 100, unit: "g", p: 1, c: 4, f: 0, kcal: 18, cat: "veg", source: "ifct",
+    micros: { vitC: 14, vitA: 42, potassium: 237, fiber: 1.2 } },
+  { id: "onion", name: "Onion", per: 100, unit: "g", p: 1, c: 9, f: 0, kcal: 40, cat: "veg", source: "ifct",
+    micros: { vitC: 7, fiber: 1.7, folate: 19 } },
+  { id: "bell_pepper", name: "Bell Pepper / Capsicum", per: 100, unit: "g", p: 1, c: 6, f: 0, kcal: 31, cat: "veg", source: "ifct",
+    micros: { vitC: 128, vitA: 157, fiber: 2.1 } },
+  { id: "carrot", name: "Carrot", per: 100, unit: "g", p: 1, c: 10, f: 0, kcal: 44, cat: "veg", source: "ifct",
+    micros: { vitA: 835, vitC: 5, fiber: 2.8, potassium: 320 } },
+  { id: "green_beans", name: "Green Beans", per: 100, unit: "g", p: 2, c: 7, f: 0, kcal: 35, cat: "veg", source: "ifct",
+    micros: { vitC: 12, vitK: 43, fiber: 3.4, folate: 33 } },
+  { id: "cucumber", name: "Cucumber", per: 100, unit: "g", p: 1, c: 4, f: 0, kcal: 20, cat: "veg", source: "ifct",
+    micros: { vitC: 3, vitK: 16, fiber: 0.5 } },
+  { id: "mushroom", name: "Mushroom", per: 100, unit: "g", p: 3, c: 3, f: 0, kcal: 24, cat: "veg", source: "ifct",
+    micros: { vitD: 0.2, vitB12: 0.0, fiber: 1.0, potassium: 318 } },
+
+  // ============================================================
+  // FRUITS
+  // ============================================================
+  { id: "mixed_fruits", name: "Mixed Fruits", per: 100, unit: "g", p: 1, c: 17, f: 0, kcal: 72, cat: "fruit", source: "ifct",
+    micros: { vitC: 30, fiber: 2.5, sugar: 12 } },
+  { id: "papaya", name: "Papaya", per: 100, unit: "g", p: 1, c: 11, f: 0, kcal: 48, cat: "fruit", source: "ifct",
+    micros: { vitC: 60, vitA: 47, fiber: 1.7, folate: 37 } },
+  { id: "banana", name: "Banana", per: 100, unit: "g", p: 1, c: 23, f: 0, kcal: 96, cat: "fruit", source: "ifct",
+    micros: { vitC: 8.7, potassium: 358, fiber: 2.6, magnesium: 27 } },
+  { id: "apple", name: "Apple", per: 100, unit: "g", p: 0, c: 14, f: 0, kcal: 56, cat: "fruit", source: "ifct",
+    micros: { vitC: 5, fiber: 2.4, potassium: 107 } },
+  { id: "mango", name: "Mango", per: 100, unit: "g", p: 1, c: 15, f: 0, kcal: 60, cat: "fruit", source: "ifct",
+    micros: { vitC: 36, vitA: 54, fiber: 1.6 } },
+  { id: "guava", name: "Guava", per: 100, unit: "g", p: 3, c: 14, f: 1, kcal: 68, cat: "fruit", source: "ifct",
+    micros: { vitC: 228, fiber: 5.4, folate: 49 } },
+  { id: "orange", name: "Orange", per: 100, unit: "g", p: 1, c: 12, f: 0, kcal: 47, cat: "fruit", source: "ifct",
+    micros: { vitC: 53, fiber: 2.4, calcium: 40, folate: 30 } },
+  { id: "pomegranate", name: "Pomegranate", per: 100, unit: "g", p: 2, c: 19, f: 1, kcal: 83, cat: "fruit", source: "ifct",
+    micros: { vitC: 10, fiber: 4.0, potassium: 236 } },
+  { id: "watermelon", name: "Watermelon", per: 100, unit: "g", p: 1, c: 8, f: 0, kcal: 30, cat: "fruit", source: "ifct",
+    micros: { vitC: 8, vitA: 28, potassium: 112 } },
+  { id: "grapes", name: "Grapes", per: 100, unit: "g", p: 1, c: 18, f: 0, kcal: 69, cat: "fruit", source: "ifct",
+    micros: { vitC: 11, vitK: 14.6, potassium: 191 } },
+  { id: "pineapple", name: "Pineapple", per: 100, unit: "g", p: 1, c: 13, f: 0, kcal: 50, cat: "fruit", source: "ifct",
+    micros: { vitC: 48, fiber: 1.4 } },
+  { id: "dates", name: "Dates", per: 100, unit: "g", p: 2, c: 75, f: 0, kcal: 282, cat: "fruit", source: "ifct",
+    micros: { fiber: 8, potassium: 656, iron: 1.0, magnesium: 54, sugar: 63 } },
+
+  // ============================================================
+  // FATS — Oils, Nuts, Seeds
+  // ============================================================
+  { id: "olive_oil", name: "Olive Oil", per: 100, unit: "g", p: 0, c: 0, f: 90, kcal: 810, cat: "fat", source: "usda",
+    micros: { vitE: 14, vitK: 60 } },
+  { id: "ghee", name: "Ghee", per: 100, unit: "g", p: 0, c: 0, f: 99, kcal: 891, cat: "fat", source: "ifct",
+    micros: { vitA: 824, vitE: 2.8 } },
+  { id: "mustard_oil", name: "Mustard Oil", per: 100, unit: "g", p: 0, c: 0, f: 100, kcal: 884, cat: "fat", source: "ifct",
+    micros: { vitE: 16, omega3: 5.9 } },
+  { id: "coconut_oil", name: "Coconut Oil", per: 100, unit: "g", p: 0, c: 0, f: 100, kcal: 862, cat: "fat", source: "ifct",
+    micros: { vitE: 0.1 } },
+  { id: "butter", name: "Butter", per: 100, unit: "g", p: 1, c: 1, f: 81, kcal: 717, cat: "fat", source: "usda",
+    micros: { vitA: 684, vitD: 1.5, calcium: 24, sodium: 11 } },
+  { id: "cheese_slice", name: "Cheese Slice", per: 1, unit: "pc", p: 2, c: 1, f: 5, kcal: 57, cat: "fat", source: "usda",
+    micros: { calcium: 110, sodium: 270, vitA: 65 } },
+  { id: "almonds", name: "Almonds", per: 100, unit: "g", p: 21, c: 10, f: 49, kcal: 565, cat: "fat", source: "usda",
+    micros: { vitE: 26, magnesium: 270, calcium: 269, fiber: 12.5 } },
+  { id: "cashews", name: "Cashews", per: 100, unit: "g", p: 18, c: 30, f: 44, kcal: 553, cat: "fat", source: "ifct",
+    micros: { iron: 6.7, magnesium: 292, zinc: 5.8 } },
+  { id: "walnuts", name: "Walnuts", per: 100, unit: "g", p: 15, c: 14, f: 65, kcal: 654, cat: "fat", source: "usda",
+    micros: { omega3: 9.1, magnesium: 158, fiber: 6.7 } },
+  { id: "pistachio", name: "Pistachios", per: 100, unit: "g", p: 20, c: 28, f: 45, kcal: 562, cat: "fat", source: "usda",
+    micros: { vitB12: 0, fiber: 10, potassium: 1025 } },
+  { id: "peanut_butter", name: "Peanut Butter", per: 100, unit: "g", p: 25, c: 20, f: 50, kcal: 588, cat: "fat", source: "usda",
+    micros: { magnesium: 169, fiber: 6, vitE: 9, sodium: 459 } },
+  { id: "flaxseeds", name: "Flax Seeds", per: 100, unit: "g", p: 18, c: 29, f: 42, kcal: 534, cat: "fat", source: "usda",
+    micros: { fiber: 27, omega3: 22.8, magnesium: 392 } },
+  { id: "chia_seeds", name: "Chia Seeds", per: 100, unit: "g", p: 17, c: 42, f: 31, kcal: 486, cat: "fat", source: "usda",
+    micros: { fiber: 34, calcium: 631, omega3: 17.8 } },
+
+  // ============================================================
+  // SNACKS / STREET FOOD (logged often)
+  // ============================================================
+  { id: "samosa", name: "Samosa", per: 1, unit: "pc", p: 4, c: 28, f: 14, kcal: 260, cat: "snack", source: "ifct",
+    micros: { sodium: 420, fiber: 2.5 } },
+  { id: "kachori", name: "Kachori", per: 1, unit: "pc", p: 4, c: 22, f: 13, kcal: 220, cat: "snack", source: "ifct",
+    micros: { sodium: 380 } },
+  { id: "pakora", name: "Pakora (5 pcs)", per: 100, unit: "g", p: 7, c: 25, f: 18, kcal: 290, cat: "snack", source: "ifct",
+    micros: { iron: 1.8, sodium: 320 } },
+  { id: "dhokla", name: "Dhokla (2 pcs)", per: 100, unit: "g", p: 5, c: 20, f: 4, kcal: 144, cat: "snack", source: "ifct",
+    micros: { iron: 2.0, sodium: 380, fiber: 2 } },
+  { id: "vada_pav", name: "Vada Pav", per: 1, unit: "pc", p: 8, c: 36, f: 12, kcal: 286, cat: "snack", source: "ifct",
+    micros: { sodium: 600 } },
+  { id: "pav_bhaji", name: "Pav Bhaji (1 plate)", per: 350, unit: "g", p: 10, c: 65, f: 18, kcal: 450, cat: "snack", source: "ifct",
+    micros: { sodium: 1100, fiber: 8, vitC: 35 } },
+
+  // ============================================================
+  // DRINKS
+  // ============================================================
+  { id: "chai_milk", name: "Chai (with milk + sugar)", per: 200, unit: "ml", p: 2, c: 14, f: 3, kcal: 90, cat: "drink", source: "ifct",
+    micros: { calcium: 100, sugar: 12 } },
+  { id: "chai_black", name: "Black Chai (no milk)", per: 200, unit: "ml", p: 0, c: 1, f: 0, kcal: 4, cat: "drink", source: "ifct",
+    micros: {} },
+  { id: "coffee_milk", name: "Coffee with Milk", per: 200, unit: "ml", p: 2, c: 8, f: 3, kcal: 70, cat: "drink", source: "usda",
+    micros: { calcium: 100 } },
+  { id: "coconut_water", name: "Coconut Water", per: 200, unit: "ml", p: 1, c: 8, f: 0, kcal: 38, cat: "drink", source: "ifct",
+    micros: { potassium: 500, sodium: 210, magnesium: 50 } },
+  { id: "lemon_water", name: "Lemon Water (no sugar)", per: 200, unit: "ml", p: 0, c: 2, f: 0, kcal: 8, cat: "drink", source: "ifct",
+    micros: { vitC: 14 } }
+];

@@ -4,7 +4,7 @@
 // items to a meal option. Mirrors SwapModal's UX so coach + client feel the same.
 
 import { useEffect, useMemo, useState } from "react";
-import { FOOD_DB, foodById } from "@/lib/food-db";
+import { allFoods, foodById } from "@/lib/food-db";
 import type { MealItem } from "@/lib/types";
 
 interface Props {
@@ -34,7 +34,7 @@ export default function FoodPicker({ open, initial, onClose, onPick }: Props) {
 
   const matches = useMemo(() => {
     const term = q.toLowerCase();
-    return FOOD_DB
+    return allFoods()
       .filter(f => f.name.toLowerCase().includes(term))
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [q]);

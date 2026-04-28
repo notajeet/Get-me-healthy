@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { FOOD_DB, foodById } from "@/lib/food-db";
+import { allFoods, foodById } from "@/lib/food-db";
 import type { MealItem } from "@/lib/types";
 
 interface Props {
@@ -23,7 +23,7 @@ export default function SwapModal({ open, origItem, onClose, onPick }: Props) {
 
   const matches = useMemo(() => {
     if (!origFood) return [];
-    return FOOD_DB
+    return allFoods()
       .filter(f => f.id !== origFood.id && f.name.toLowerCase().includes(q.toLowerCase()))
       .sort((a, b) => {
         const sameCatA = a.cat === origFood.cat ? 0 : 1;

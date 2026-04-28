@@ -26,6 +26,12 @@ export default function ClientDrilldown({ detail }: Props) {
         </div>
         <div className="flex gap-2">
           <Link
+            href={`/coach/clients/${detail.id}/workouts`}
+            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-surface2 border border-line2"
+          >
+            Workouts
+          </Link>
+          <Link
             href={`/coach/clients/${detail.id}/targets`}
             className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-surface2 border border-line2"
           >
@@ -35,7 +41,7 @@ export default function ClientDrilldown({ detail }: Props) {
             href={`/coach/clients/${detail.id}/plan`}
             className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-protein text-bg"
           >
-            Edit plan →
+            Plan →
           </Link>
         </div>
       </div>
